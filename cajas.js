@@ -38,16 +38,17 @@
     $("#semana").textContent = CFG.semana;
     $("#pdesp").textContent = D.dias_habiles + " días hábiles";
     $("#pgratis2").textContent = "desde " + clp(D.gratis_desde) + ". Bajo eso, " + clp(D.precio);
-    $("#pcom").textContent = "desde el pago, en " + D.comunas.join(", ").replace(/, ([^,]*)$/, " y $1");
+    $("#pcom").textContent = "desde el pago. Despachamos a " + D.comunas.join(", ").replace(/, ([^,]*)$/, " y $1");
     $("#fcom").textContent = D.comunas.join(", ").replace(/, ([^,]*)$/, " y $1") + ".";
     $("#fdesp").textContent = clp(D.precio) + ", y es gratis desde " + clp(D.gratis_desde) + ".";
     D.comunas.forEach(function (c) { var o = document.createElement("option"); o.textContent = c; $("#comuna").appendChild(o); });
 
-    var GRUPOS = [["chica", "Cajas chicas", "Para probar o para un hogar chico."], ["grande", "Cajas del mes", "La compra grande del mes para una familia."]];
+    var GRUPOS = [["chica", "Cajas chicas", "Para probar o para 1 a 2 personas."], ["grande", "Cajas del mes", "La compra del mes para una familia."]];
     $("#cajas").innerHTML = GRUPOS.map(function (g) {
       var cs = CFG.cajas.filter(function (c) { return (c.tamano || "grande") === g[0]; });
       if (!cs.length) return "";
-      return '<div class="grupo"><h3>' + g[1] + '</h3><p>' + g[2] + '</p></div>' + cs.map(function (c) {
+      var min = Math.min.apply(null, cs.map(function (c) { return c.precio; }));
+      return '<div class="grupo"><h3>' + g[1] + '</h3><p>Desde ' + clp(min) + '. ' + g[2] + '</p></div>' + cs.map(function (c) {
         var ah = Math.round((1 - c.precio / c.valor_super) * 100), k = tipo(c.id);
         return '<label class="caja"><input type="radio" name="caja" value="' + esc(c.id) + '" required><span class="sel">Elegida</span>' +
           '<div class="top"><span class="ico" style="--c:' + k.c + '">' + k.svg + '</span><div><h3>' + esc(c.nombre) + '</h3><span class="ahorro">Ahorras ' + ah + '%</span></div></div>' +
