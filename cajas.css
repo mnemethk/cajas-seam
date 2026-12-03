@@ -324,3 +324,14 @@ body.con-carro{overflow:hidden}
 .vuelta .voces{margin-top:0}
 .foot .garantia{margin:0 0 8px;font-size:15px;max-width:760px}
 .foot .garantia:first-child{padding-top:8px}
+
+/* v9: bloque de precio en 3 líneas */
+.caja .dura{margin:2px 0 8px;color:var(--muted);font-size:14px}
+.caja .pblk{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:baseline;margin:8px 0 10px}
+.caja .pblk dt{font-size:15px;color:var(--ink)}
+.caja .pblk dt small{display:block;font-size:12px;color:var(--muted)}
+.caja .pblk dd{margin:0;text-align:right;font-size:17px}
+.caja .pblk dd s{color:var(--muted)}
+.caja .pblk dd b{font-size:20px}
+.caja .pblk .ah{font:800 clamp(22px,2.4vw,28px)/1.1 Fraunces,Georgia,serif;color:var(--sage);border-top:1px solid rgba(46,36,32,.12);padding-top:8px}
+.caja .cuotas{font-size:14.5px}

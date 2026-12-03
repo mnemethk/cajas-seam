@@ -88,12 +88,11 @@
         return '<label class="caja t-' + foto(c.id) + '"><input type="radio" name="caja" value="' + esc(c.id) + '">' +
           (c.fotos && c.fotos.length ? '<div class="thumb collage n' + Math.min(c.fotos.length, 6) + '">' + c.fotos.slice(0, 6).map(function (f) { return '<img src="' + esc(f) + '" alt="" loading="lazy">'; }).join("") + '<span class="pct">-' + ah + '%</span></div>'
             : '<div class="thumb"><img src="img/caja-' + foto(c.id) + '.jpg" alt="" loading="lazy"><span class="pct">-' + ah + '%</span></div>') +
-          '<div class="cb"><h3>' + esc(c.nombre) + '</h3>' +
-          '<p class="ahorro grande">Te ahorras ' + clp(aho) + '</p>' +
-          (c.meses > 1
-            ? '<div class="precio"><b>' + clp(Math.round(c.precio / c.meses)) + '</b><span class="vs">al mes</span></div>' + (CFG.cuotas_sin_interes > 1 ? '<p class="cuotas">o ' + CFG.cuotas_sin_interes + ' cuotas sin interés de ' + clp(Math.round(c.precio / CFG.cuotas_sin_interes)) + '</p>' : '') +
-              '<p class="unpago">' + clp(c.precio) + ' por ' + c.meses + ' meses · ' + esc(enSuper()) + ' <s>' + clp(c.valor_super) + '</s></p>'
-            : '<div class="precio"><b>' + clp(c.precio) + '</b><span class="vs">' + esc(enSuper()) + ' <s>' + clp(c.valor_super) + '</s></span></div>' + (CFG.cuotas_sin_interes > 1 ? '<p class="cuotas">o ' + CFG.cuotas_sin_interes + ' cuotas sin interés de ' + clp(Math.round(c.precio / CFG.cuotas_sin_interes)) + '</p>' : '')) +
+          '<div class="cb"><h3>' + esc(c.nombre) + '</h3>' + (c.meses > 1 ? '<p class="dura">Para ' + c.meses + ' meses</p>' : '') +
+          '<dl class="pblk"><dt>Precio supermercado<small>' + esc(fuenteChica()) + '</small></dt><dd><s>' + clp(c.valor_super) + '</s></dd>' +
+          '<dt>Precio Mommy Box</dt><dd><b>' + clp(c.precio) + '</b></dd>' +
+          '<dt class="ah">Ahorras</dt><dd class="ah">' + clp(aho) + '</dd></dl>' +
+          (CFG.cuotas_sin_interes > 1 ? '<p class="cuotas">Paga en hasta ' + CFG.cuotas_sin_interes + ' cuotas sin interés</p>' : '') +
           '<div class="mas"><details><summary>Qué trae</summary><ul>' + c.productos.map(function (p) { return "<li><span>" + p[1] + " ×</span>" + esc(p[0]) + "</li>"; }).join("") + '</ul></details>' +
           '<button type="button" class="vresp" data-id="' + esc(c.id) + '">Ver respaldo</button></div>' +
           '<span class="add">Agregar al carro</span></div></label>';
@@ -191,6 +190,7 @@
   }
 
   // "En Jumbo" mientras todos los respaldos sean de Jumbo; "En Jumbo y Líder" cuando haya capturas de ambos.
+  function fuenteChica() { return "mejor precio publicado en " + (CFG.fuente_super || "Jumbo y Líder"); }
   function enSuper() { return "En " + (CFG.fuente_super || "Jumbo y Líder"); }
   function cajaSel() {
     var r = document.querySelector('input[name="caja"]:checked');
