@@ -335,3 +335,12 @@ body.con-carro{overflow:hidden}
 .caja .pblk dd b{font-size:20px}
 .caja .pblk .ah{font:800 clamp(22px,2.4vw,28px)/1.1 Fraunces,Georgia,serif;color:var(--sage);border-top:1px solid rgba(46,36,32,.12);padding-top:8px}
 .caja .cuotas{font-size:14.5px}
+
+/* v10: logo caja alcancía, planes próximamente */
+.mark{gap:.3em}
+.mark img{width:1.35em;height:1.35em;transform:translateY(-.08em)}
+.mark span{background:none;color:var(--sage);padding:0;transform:none;border-radius:0;margin-left:-.3em}
+.foot .mark span{color:#8CCB9F}
+.caja .equiv{font-size:14px;color:var(--ink);margin:0 0 6px;font-weight:600}
+.caja.prox .add{background:#e9e4df;color:#7a6d66;cursor:default}
+.caja.prox{cursor:default}
