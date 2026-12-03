@@ -287,3 +287,4 @@ body{background:#fff}
 .dbody #res{background:var(--soft)}
 .panel{border:1.5px solid var(--line);box-shadow:none}
 .foot .mark span{color:var(--tomate)}
+.hero h1{font-size:clamp(40px,5.2vw,72px);line-height:1.02}
