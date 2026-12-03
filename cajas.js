@@ -40,7 +40,7 @@
     set("#cgratis", "Despacho gratis desde " + clp(D.gratis_desde));
     set("#cdias", "En " + D.dias_habiles + " días hábiles");
     set("#hdias", "En " + D.dias_habiles + " días hábiles.");
-    set("#fdesp", comunas + ". El despacho cuesta " + clp(D.precio) + " y es gratis desde " + clp(D.gratis_desde) + ".");
+    set("#fdesp", "Despacho a " + comunas + " en " + D.dias_habiles + " días hábiles: " + clp(D.precio) + ", gratis desde " + clp(D.gratis_desde) + ".");
     D.comunas.forEach(function (c) { var o = document.createElement("option"); o.textContent = c; $("#comuna").appendChild(o); });
 
  set("#pfuente", (CFG.fuente_super || "Jumbo y Líder") === "Jumbo y Líder" ? "entre Jumbo y Líder" : "en " + CFG.fuente_super);
@@ -75,27 +75,25 @@
         '<small class="fecha">Revisión del ' + esc(CFG.semana) + '</small>';
     }
     var hoy = new Date(), dom = 7 - hoy.getDay(); if (dom === 7) dom = 0;
-    $("#reloj").innerHTML = dom === 0 ? "Precios válidos <b>hasta hoy</b>" : "Precios de esta semana · quedan <b>" + (dom === 1 ? "1 día" : dom + " días") + "</b>";
-    $("#reloj").hidden = false;
+    if ($("#reloj")) $("#reloj").innerHTML = dom === 0 ? "Precios válidos <b>hasta hoy</b>" : "Precios de esta semana · quedan <b>" + (dom === 1 ? "1 día" : dom + " días") + "</b>";
+    if ($("#reloj")) $("#reloj").hidden = false;
 
     var grupoDe = function (c) { return c.tamano === "familia" ? "familia" : /^mix/.test(c.id) ? "mix" : (c.tamano || "grande") === "chica" ? "chica" : "mes"; };
     var GRUPOS = [["familia", "Para toda la familia", "Despensa, limpieza y cuidado personal para uno o dos meses."], ["mix", "La más completa", "Despensa, limpieza y cuidado personal en una sola caja."], ["mes", "Para el mes", "Lo que una familia usa en un mes."], ["chica", "Para la semana", "Lo justo para una semana, sin llenar la despensa."]];
     $("#cajas").innerHTML = GRUPOS.map(function (g) {
       var cs = CFG.cajas.filter(function (c) { return grupoDe(c) === g[0]; });
       if (!cs.length) return "";
-      return '<div class="grupo"><h3>' + g[1] + '</h3><p>' + g[2] + '</p></div><div class="grid">' + cs.map(function (c) {
+      return '<div class="grupo"><h3>' + g[1] + '</h3></div><div class="grid">' + cs.map(function (c) {
         var ah = Math.floor((1 - c.precio / c.valor_super) * 100), aho = c.valor_super - c.precio, d = despacho(c.precio);
         return '<label class="caja t-' + foto(c.id) + '"><input type="radio" name="caja" value="' + esc(c.id) + '">' +
           (c.fotos && c.fotos.length ? '<div class="thumb collage n' + Math.min(c.fotos.length, 6) + '">' + c.fotos.slice(0, 6).map(function (f) { return '<img src="' + esc(f) + '" alt="" loading="lazy">'; }).join("") + '<span class="pct">-' + ah + '%</span></div>'
             : '<div class="thumb"><img src="img/caja-' + foto(c.id) + '.jpg" alt="" loading="lazy"><span class="pct">-' + ah + '%</span></div>') +
-          '<div class="cb"><h3>' + esc(c.nombre) + '</h3><p class="baj">' + c.productos.length + ' productos · ' + (d ? "despacho " + clp(d) : "despacho gratis") + '</p>' +
+          '<div class="cb"><h3>' + esc(c.nombre) + '</h3>' +
+          '<p class="ahorro grande">Te ahorras ' + clp(aho) + '</p>' +
           (c.meses > 1
-            ? '<p class="ahorro grande">Te ahorras ' + clp(aho) + '</p><div class="precio"><b>' + clp(Math.round(c.precio / c.meses)) + '</b><span class="vs">al mes</span></div>' +
-              (CFG.cuotas_sin_interes > 1 ? '<p class="cuotas">' + CFG.cuotas_sin_interes + ' cuotas sin interés de ' + clp(Math.round(c.precio / CFG.cuotas_sin_interes)) + '</p>' : '') +
-              '<p class="unpago">' + clp(c.precio) + ' en un pago, para ' + c.meses + ' meses · ' + esc(enSuper()) + ' <s>' + clp(c.valor_super) + '</s></p>'
-            : '<div class="precio"><b>' + clp(c.precio) + '</b><span class="vs">' + esc(enSuper()) + ' <s>' + clp(c.valor_super) + '</s></span></div>' +
-              '<p class="ahorro">Ahorras ' + clp(aho) + '</p>') +
-          '<p class="anual">' + (c.tamano === "chica" ? equivalencias(aho * 52, 0, true) : equivalencias(aho * 12 / (c.meses || 1), c.meses)) + '</p>' +
+            ? '<div class="precio"><b>' + clp(Math.round(c.precio / c.meses)) + '</b><span class="vs">al mes</span></div>' + (CFG.cuotas_sin_interes > 1 ? '<p class="cuotas">o ' + CFG.cuotas_sin_interes + ' cuotas sin interés de ' + clp(Math.round(c.precio / CFG.cuotas_sin_interes)) + '</p>' : '') +
+              '<p class="unpago">' + clp(c.precio) + ' por ' + c.meses + ' meses · ' + esc(enSuper()) + ' <s>' + clp(c.valor_super) + '</s></p>'
+            : '<div class="precio"><b>' + clp(c.precio) + '</b><span class="vs">' + esc(enSuper()) + ' <s>' + clp(c.valor_super) + '</s></span></div>' + (CFG.cuotas_sin_interes > 1 ? '<p class="cuotas">o ' + CFG.cuotas_sin_interes + ' cuotas sin interés de ' + clp(Math.round(c.precio / CFG.cuotas_sin_interes)) + '</p>' : '')) +
           '<div class="mas"><details><summary>Qué trae</summary><ul>' + c.productos.map(function (p) { return "<li><span>" + p[1] + " ×</span>" + esc(p[0]) + "</li>"; }).join("") + '</ul></details>' +
           '<button type="button" class="vresp" data-id="' + esc(c.id) + '">Ver respaldo</button></div>' +
           '<span class="add">Agregar al carro</span></div></label>';
@@ -225,7 +223,7 @@
 
   function listo(r, caja, datos) {
     $("#carro").hidden = true; $("#velo").hidden = true; document.body.classList.remove("con-carro");
-    [".hero", "#ofertas", ".vuelta", ".prueba", ".como", ".magia"].forEach(function (q) { var e = $(q); if (e) e.hidden = true; });
+    [".hero", "#ofertas", ".vuelta"].forEach(function (q) { var e = $(q); if (e) e.hidden = true; });
     $("#listo").hidden = false; window.scrollTo(0, 0);
     $("#onum").textContent = r.orden;
     var fd = r.fecha_despacho ? new Date(r.fecha_despacho + "T12:00:00") : null;

@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="preload" href="fonts/Fraunces-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Inter-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="cajas.css?v=14">
+<link rel="stylesheet" href="cajas.css?v=15">
 </head>
 <body>
 <header class="bar"><div class="wrap">
@@ -18,55 +18,26 @@
 </div></header>
 
 <main id="contenido">
-<section class="hero"><div class="wrap herogrid">
+<section class="hero simple"><div class="wrap herogrid">
 <div class="htext">
-<p class="dolor">Colegio, dividendo, cuentas… y el súper se lleva el resto.</p>
 <h1>Con Mommy Box te ahorras <span class="rot" id="rot" aria-live="polite">más de 2 mensualidades de colegio</span> al año.</h1>
-<p class="promesa">Las mismas marcas que ya compras, al menos 30% más baratas, en la puerta de tu casa.</p>
-<p class="chips"><span>Despacho gratis desde $90.000</span><span>Hasta 3 cuotas sin interés</span></p>
-<p class="ctas"><a class="btn" href="#ofertas">Elige tu caja</a><a class="lnk" href="#prueba">Cómo lo garantizamos</a></p>
-<p class="pie" id="hpie">Con 4 cajas del mes, todos los meses.</p>
+<p class="promesa">Las mismas marcas, al menos 30% más baratas, en la puerta de tu casa.</p>
+<p class="ctas"><a class="btn big" href="#ofertas">Elige tu caja</a></p>
 </div>
-<figure class="escena foto1"><img src="img/mama-carro.jpg" alt="Mamá comprando con su carro" width="584" height="730">
-<p class="tag ahora"><b>Ahora</b>Me llega a la puerta y me ahorro al menos 30%.</p>
-<span class="sello" aria-hidden="true"><b>-30%</b>mínimo</span></figure>
+<figure class="escena foto1"><img src="img/mama-carro.jpg" alt="Mamá comprando con su carro" width="584" height="730"></figure>
+</div></section>
+
+<section class="ofertas" id="ofertas"><div class="wrap">
+<div id="cajas" role="radiogroup" aria-label="Cajas disponibles"></div>
 </div></section>
 
 <section class="vuelta"><div class="wrap">
-<h2>Gracias a Mommy Box…</h2>
 <div class="voces">
 <figure class="voz v1"><blockquote id="q1">Gracias a Mommy Box pago más de 2 mensualidades del colegio al año.</blockquote><figcaption>Familia de Lo Barnechea</figcaption></figure>
 <figure class="voz v2"><blockquote id="q2">Gracias a Mommy Box pago 5 cuotas del auto al año.</blockquote><figcaption>Familia de Las Condes</figcaption></figure>
 <figure class="voz v3"><blockquote id="q3">Gracias a Mommy Box pago el agua, la luz, el gas y el internet de todo el año.</blockquote><figcaption>Familia de Vitacura</figcaption></figure>
 </div>
 <p class="nota" id="vnota">Ahorro calculado con 4 cajas del mes.</p>
-</div></section>
-
-<section class="prueba" id="prueba"><div class="wrap pgrid">
-<div>
-<h2>Ahorro garantizado: al menos 30% menos que el súper</h2>
-<p>Cada semana comparamos cada producto con el mejor precio publicado <span id="pfuente">entre Jumbo y Líder</span>. Guardamos la captura de ese precio y la puedes ver en cada caja, en <b>Ver respaldo</b>.</p>
-</div>
-<div class="boleta" id="boleta" aria-label="Ejemplo de comparación"></div>
-</div></section>
-
-<section class="como"><div class="wrap">
-<ol class="pasos">
-<li><b>1</b><span><strong>Elige tu caja.</strong> Despensa, limpieza, cuidado personal o la mix.</span></li>
-<li><b>2</b><span><strong>Paga con tarjeta.</strong> Con un link seguro, en hasta 3 cuotas sin interés.</span></li>
-<li><b>3</b><span><strong>Llega a tu casa</strong> <em id="cdias">en 3 días hábiles</em>.</span></li>
-</ol>
-</div></section>
-
-<section class="ofertas" id="ofertas"><div class="wrap">
-<div class="ofhead"><h2>Elige tu caja</h2><p class="reloj" id="reloj" hidden></p></div>
-<div id="cajas" role="radiogroup" aria-label="Cajas disponibles"></div>
-</div></section>
-
-<section class="magia"><div class="wrap">
-<span class="eyebrow">La distribuidora mayorista que llega a tu casa</span>
-<p>Nuestra magia no está en darte descuentos, está en comprar donde más conviene.</p>
-<a class="btn" href="#ofertas">Elige tu caja</a>
 </div></section>
 
 <section class="band" id="listo" hidden><div class="wrap conf">
@@ -111,10 +82,13 @@
 
 <dialog class="resp" id="resp" aria-labelledby="rtit"><div class="rhead"><h2 id="rtit">Respaldo de precios</h2><button type="button" class="cerrar" id="rcerrar" aria-label="Cerrar">×</button></div><div class="rbody" id="rbody"></div></dialog>
 
-<footer class="foot"><div class="wrap cols">
+<footer class="foot"><div class="wrap">
+<p class="garantia"><b>Ahorro garantizado:</b> al menos 30% menos que el mejor precio publicado <span id="pfuente">entre Jumbo y Líder</span>. Mira la captura en cada caja, en Ver respaldo.</p>
+<p class="garantia" id="fdesp">Despacho gratis desde $90.000 a Lo Barnechea, Vitacura y Las Condes, en 3 días hábiles.</p>
+</div><div class="wrap cols">
 <a class="mark" href="index.html" aria-label="Mommy Box, inicio">mommy<span>box</span></a>
 <nav aria-label="Pie de página"><a href="seguimiento.html">Mi pedido</a><a href="privacidad.html">Privacidad</a><a href="mailto:matias@seamhorizon.com?subject=Mommy%20Box">Contacto</a></nav>
-</div><div class="wrap legal">© 2026 Mommy Box · Precios con IVA. Fotos: Unsplash y marcas.</div></footer>
-<script src="cajas.js?v=15"></script>
+</div><div class="wrap legal">© 2026 Mommy Box · Precios con IVA.</div></footer>
+<script src="cajas.js?v=16"></script>
 </body>
 </html>
