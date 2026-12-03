@@ -1,0 +1,168 @@
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var clp = function (n) { return "$" + Math.round(n).toLocaleString("es-CL"); };
+  var esc = function (s) { var d = document.createElement("div"); d.textContent = s; return d.innerHTML; };
+  var CFG = null;
+
+  function habiles(desde, n, feriados) {
+    var d = new Date(desde.getFullYear(), desde.getMonth(), desde.getDate());
+    while (n > 0) {
+      d.setDate(d.getDate() + 1);
+      var iso = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      if (d.getDay() !== 0 && d.getDay() !== 6 && (feriados || []).indexOf(iso) < 0) n--;
+    }
+    return d;
+  }
+  var fecha = function (d) { return d.toLocaleDateString("es-CL", { weekday: "long", day: "numeric", month: "long" }); };
+  function despacho(precio) { return precio >= CFG.despacho.gratis_desde ? 0 : CFG.despacho.precio; }
+
+  function api(params, method) {
+    if (method === "POST") {
+      return fetch(CFG.endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(params) }).then(function (r) { return r.json(); });
+    }
+    var q = Object.keys(params).map(function (k) { return k + "=" + encodeURIComponent(params[k]); }).join("&");
+    return fetch(CFG.endpoint + "?" + q).then(function (r) { return r.json(); });
+  }
+
+  fetch("cajas.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (cfg) {
+    CFG = cfg;
+    if (cfg.borrador || !cfg.endpoint) {
+      var dr = $("#draft"); if (dr) { dr.hidden = false; $("#draftnote").textContent = cfg.nota_borrador || ""; }
+    }
+    if ($("#pedido")) tienda(); else if ($("#seg")) seguimiento();
+  });
+
+  // ---------------- Tienda ----------------
+  function tienda() {
+    var D = CFG.despacho;
+    $("#semana").textContent = CFG.semana;
+    $("#pdesp").textContent = "Despacho en " + D.dias_habiles + " días hábiles";
+    $("#pgratis").textContent = "Despacho gratis sobre " + clp(D.gratis_desde);
+    $("#fcom").textContent = D.comunas.join(", ").replace(/, ([^,]*)$/, " y $1") + ".";
+    $("#fdesp").textContent = clp(D.precio) + ", y es gratis en pedidos sobre " + clp(D.gratis_desde) + ".";
+    D.comunas.forEach(function (c) { var o = document.createElement("option"); o.textContent = c; $("#comuna").appendChild(o); });
+
+    var GRUPOS = [["chica", "Cajas chicas", "Para probar o para un hogar chico."], ["grande", "Cajas del mes", "La compra grande del mes para una familia."]];
+    $("#cajas").innerHTML = GRUPOS.map(function (g) {
+      var cs = CFG.cajas.filter(function (c) { return (c.tamano || "grande") === g[0]; });
+      if (!cs.length) return "";
+      return '<div class="grupo"><h3>' + g[1] + '</h3><p>' + g[2] + '</p></div>' + cs.map(function (c) {
+        var ah = Math.round((1 - c.precio / c.valor_super) * 100);
+        return '<label class="caja"><input type="radio" name="caja" value="' + esc(c.id) + '" required>' +
+          '<span class="ahorro">Ahorras ' + ah + '%</span><h3>' + esc(c.nombre) + '</h3><p class="bj">' + esc(c.bajada) + '</p>' +
+          '<ul>' + c.productos.map(function (p) { return "<li>" + (p[1] > 1 ? p[1] + " × " : "") + esc(p[0]) + "</li>"; }).join("") + '</ul>' +
+          '<div class="px"><b>' + clp(c.precio) + '</b><s>' + clp(c.valor_super) + ' en el súper</s></div><span class="sel">✓ Elegida</span></label>';
+      }).join("");
+    }).join("");
+
+    var f = $("#pedido");
+    f.addEventListener("change", resumen);
+    resumen();
+
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var err = $("#error"); err.hidden = true;
+      var caja = cajaSel();
+      var faltan = [];
+      if (!caja) faltan.push("elige una caja");
+      [["nombre", "tu nombre"], ["telefono", "tu teléfono"], ["direccion", "la dirección"], ["comuna", "la comuna"]].forEach(function (x) { if (!f[x[0]].value.trim()) faltan.push(x[1]); });
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim())) faltan.push("un correo válido");
+      if (f.telefono.value.replace(/\D/g, "").length < 8) { if (faltan.indexOf("tu teléfono") < 0) faltan.push("un teléfono válido"); }
+      if (!f.consentimiento.checked) faltan.push("aceptar el aviso de privacidad");
+      if (faltan.length) { err.textContent = "Falta: " + faltan.join(", ") + "."; err.hidden = false; return; }
+      if (f.web.value) return; // bot
+
+      var datos = { accion: "pedido", caja: caja.id, precio: caja.precio, nombre: f.nombre.value.trim(), telefono: f.telefono.value.trim(),
+        email: f.email.value.trim(), direccion: f.direccion.value.trim(), depto: f.depto.value.trim(), comuna: f.comuna.value,
+        indicaciones: f.indicaciones.value.trim(), consentimiento: true };
+      var b = $("#enviar"); b.disabled = true; b.textContent = "Enviando…";
+
+      var p = CFG.endpoint ? api(datos, "POST") : Promise.resolve(demo(caja, datos));
+      p.then(function (r) {
+        if (!r || !r.ok) throw new Error((r && r.error) || "No pudimos registrar el pedido.");
+        listo(r, caja, datos);
+      }).catch(function (x) {
+        err.textContent = x.message + " Intenta de nuevo o escríbenos a matias@seamhorizon.com."; err.hidden = false;
+        b.disabled = false; b.textContent = "Confirmar pedido";
+      });
+    });
+  }
+
+  function cajaSel() {
+    var r = document.querySelector('input[name="caja"]:checked');
+    return r ? CFG.cajas.filter(function (c) { return c.id === r.value; })[0] : null;
+  }
+
+  function resumen() {
+    var c = cajaSel();
+    if (!c) { $("#res").innerHTML = "<dt>Caja</dt><dd>Elige una caja</dd>"; return; }
+    var d = despacho(c.precio), tot = c.precio + d;
+    var est = habiles(new Date(), CFG.despacho.dias_habiles, CFG.despacho.feriados);
+    $("#res").innerHTML = "<dt>" + esc(c.nombre) + "</dt><dd>" + clp(c.precio) + "</dd>" +
+      "<dt>Despacho</dt><dd>" + (d ? clp(d) : "Gratis") + "</dd>" +
+      "<dt>Ahorro frente al súper</dt><dd>" + clp(c.valor_super - c.precio) + "</dd>" +
+      '<dt class="tot">Total a pagar</dt><dd class="tot">' + clp(tot) + "</dd>" +
+      '<dt style="grid-column:1/-1;font-size:14px;margin-top:6px">Si pagas hoy, despachamos a más tardar el ' + fecha(est) + ".</dt>";
+  }
+
+  // Modo prueba (sin planilla conectada): el pedido queda solo en este navegador.
+  function guardados() { try { return JSON.parse(localStorage.getItem("cajas_prueba") || "{}"); } catch (e) { return {}; } }
+  function demo(caja, datos) {
+    var n = new Date(), p = function (x) { return String(x).padStart(2, "0"); };
+    var r = { ok: true, prueba: true, orden: "PRUEBA-" + p(n.getHours()) + p(n.getMinutes()) + p(n.getSeconds()),
+      total: caja.precio + despacho(caja.precio), link_pago: caja.link_pago,
+      fecha_despacho: habiles(n, CFG.despacho.dias_habiles, CFG.despacho.feriados).toISOString().slice(0, 10) };
+    try { var g = guardados(); g[r.orden] = { orden: r.orden, caja: caja.nombre, estado: "Recibido", email: datos.email.toLowerCase(), fecha_despacho: "", link_pago: caja.link_pago }; localStorage.setItem("cajas_prueba", JSON.stringify(g)); } catch (e) {}
+    return r;
+  }
+
+  function listo(r, caja, datos) {
+    $("#pedido").hidden = true; $(".hero").hidden = true;
+    $("#listo").hidden = false; window.scrollTo(0, 0);
+    $("#onum").textContent = r.orden;
+    var fd = r.fecha_despacho ? new Date(r.fecha_despacho + "T12:00:00") : null;
+    $("#otxt").textContent = caja.nombre + " por " + clp(r.total) + ". Paga con tarjeta para agendar el despacho a " + datos.comuna +
+      (fd ? "; si pagas hoy, llega a más tardar el " + fecha(fd) + "." : ".") + (r.prueba ? " (Pedido de prueba: no se guardó.)" : "");
+    var link = r.link_pago || caja.link_pago;
+    if (link) { $("#opagar").href = link; } else { $("#opagar").hidden = true; $("#osinlink").hidden = false; }
+    $("#oseg").href = "seguimiento.html?orden=" + encodeURIComponent(r.orden);
+  }
+
+  // ---------------- Seguimiento ----------------
+  var ESTADOS = ["Recibido", "Pagado", "En preparación", "Despachado", "Entregado"];
+  var TXT = { "Recibido": "Recibimos tu pedido. Falta el pago.", "Pagado": "Pago recibido. Tu despacho quedó agendado.",
+    "En preparación": "Estamos armando tu caja.", "Despachado": "Tu caja va en camino.", "Entregado": "Entregado. ¡Que la disfrutes!",
+    "Anulado": "Este pedido fue anulado. Si tienes dudas, escríbenos." };
+
+  function seguimiento() {
+    var f = $("#seg"), q = new URLSearchParams(location.search);
+    if (q.get("orden")) f.orden.value = q.get("orden");
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var err = $("#error"); err.hidden = true; $("#estado").hidden = true;
+      var o = f.orden.value.trim().toUpperCase(), m = f.email.value.trim();
+      if (!o || !m) { err.textContent = "Escribe tu número de pedido y el correo con que compraste."; err.hidden = false; return; }
+      if (!CFG.endpoint) {
+        var g = guardados()[o];
+        if (g && g.email === m.toLowerCase()) { mostrar(g); return; }
+        err.textContent = "No encontramos ese pedido. En el borrador solo aparecen los pedidos de prueba hechos en este navegador."; err.hidden = false; return;
+      }
+      api({ accion: "seguimiento", orden: o, email: m }).then(function (r) {
+        if (!r.ok) throw new Error(r.error || "No encontramos ese pedido.");
+        mostrar(r);
+      }).catch(function (x) { err.textContent = x.message; err.hidden = false; });
+    });
+  }
+
+  function mostrar(r) {
+    var i = ESTADOS.indexOf(r.estado);
+    $("#enum").textContent = r.orden + " · " + r.caja;
+    $("#etxt").textContent = TXT[r.estado] || r.estado;
+    $("#efecha").textContent = r.fecha_despacho ? "Fecha de despacho: " + fecha(new Date(r.fecha_despacho + "T12:00:00")) + "." : "La fecha de despacho se agenda cuando recibimos el pago.";
+    $("#esteps").innerHTML = r.estado === "Anulado" ? '<li class="now">Anulado</li>' :
+      ESTADOS.map(function (s, k) { return '<li class="' + (k < i ? "done" : k === i ? "now" : "") + '">' + s + "</li>"; }).join("");
+    var pg = $("#epagar");
+    if (r.estado === "Recibido" && r.link_pago) { pg.href = r.link_pago; pg.hidden = false; } else pg.hidden = true;
+    $("#estado").hidden = false;
+  }
+})();

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi pedido | Cajas SEAM</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="cajas.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="index.html"><img src="logo.png" alt="SEAM Horizon" width="440" height="173"></a>
+<nav><a href="index.html">Cajas</a><a href="seguimiento.html">Mi pedido</a></nav></div></header>
+<div class="draft" id="draft" hidden><div class="wrap"><b>Borrador.</b> <span id="draftnote"></span></div></div>
+<main><section class="hero"><div class="wrap" style="max-width:640px">
+<h1>Mi pedido</h1>
+<p>Escribe tu número de pedido y el correo con que compraste.</p>
+<form id="seg" class="panel" novalidate>
+<label>Número de pedido<input type="text" name="orden" placeholder="SH-261203-001" required autocapitalize="characters"></label>
+<label>Correo<input type="email" name="email" autocomplete="email" required></label>
+<button class="btn" type="submit">Ver estado</button>
+<div id="error" class="msg err" hidden></div>
+</form>
+<div id="estado" class="panel" hidden aria-live="polite">
+<h2 id="enum" style="font-size:22px"></h2>
+<p id="etxt" style="font-weight:600"></p>
+<p id="efecha" style="color:var(--muted)"></p>
+<ol class="steps" id="esteps"></ol>
+<p><a class="btn" id="epagar" href="#" target="_blank" rel="noopener" hidden>Pagar con tarjeta</a></p>
+</div>
+</div></section></main>
+<footer class="foot"><div class="wrap"><span>© 2026 SEAM Horizon SpA</span><span><a href="privacidad.html">Aviso de privacidad</a> · <a href="mailto:matias@seamhorizon.com">matias@seamhorizon.com</a></span></div></footer>
+<script src="cajas.js"></script>
+</body>
+</html>

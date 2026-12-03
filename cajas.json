@@ -1,0 +1,384 @@
+{
+ "semana": "03-12-2026",
+ "borrador": true,
+ "nota_borrador": "Cajas armadas por Dátil el 03-12, todavía sin aprobar. Algunos precios son ofertas que duran hasta el 08-12.",
+ "endpoint": "",
+ "despacho": {
+  "precio": 2990,
+  "gratis_desde": 90000,
+  "dias_habiles": 3,
+  "comunas": [
+   "Lo Barnechea",
+   "Vitacura",
+   "Las Condes"
+  ],
+  "feriados": [
+   "2026-12-08",
+   "2026-12-25",
+   "2027-01-01"
+  ]
+ },
+ "cajas": [
+  {
+   "id": "despensa-chica",
+   "nombre": "Despensa chica",
+   "tamano": "chica",
+   "bajada": "Lo básico de la despensa, de marcas conocidas.",
+   "precio": 43200,
+   "valor_super": 61717,
+   "link_pago": "",
+   "productos": [
+    [
+     "Caldo de gallina Maggi Chef 850 g",
+     2
+    ],
+    [
+     "Mostaza Heinz 1 kg",
+     1
+    ],
+    [
+     "Té Supremo en hojas 250 g",
+     2
+    ],
+    [
+     "Salsa BBQ Traverso 1 kg",
+     1
+    ],
+    [
+     "Salsa de tomate Malloa 200 g",
+     6
+    ],
+    [
+     "Mix maní pasas almendras Evercrisp 150 g",
+     2
+    ],
+    [
+     "Ketchup Kraft 850 g",
+     1
+    ],
+    [
+     "Miel Panales del Sur 500 g",
+     1
+    ],
+    [
+     "Mayonesa Hellmann's 800 g",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "limpieza-chica",
+   "nombre": "Limpieza chica",
+   "tamano": "chica",
+   "bajada": "Hogar, papel y desinfección, de marcas conocidas.",
+   "precio": 42020,
+   "valor_super": 60029,
+   "link_pago": "",
+   "productos": [
+    [
+     "Limpiador porcelanato Excell 900 cc",
+     2
+    ],
+    [
+     "Cloro gel Igenix 900 ml",
+     3
+    ],
+    [
+     "Limpiador pisos Lysoform 875 ml",
+     3
+    ],
+    [
+     "Detergente Igenix higienizante 3 L",
+     2
+    ],
+    [
+     "KH7 limpiador baño gatillo 750 ml",
+     1
+    ],
+    [
+     "Desodorante ambiental Poett 360 cc",
+     1
+    ],
+    [
+     "Papel higiénico Elite Ultra doble hoja 4 x 50 m",
+     2
+    ],
+    [
+     "Toalla de papel Nova doble hoja 70 m",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "cuidado-chica",
+   "nombre": "Cuidado personal chica",
+   "tamano": "chica",
+   "bajada": "Jabón, pasta, desodorante y afeitado, de marcas conocidas.",
+   "precio": 41430,
+   "valor_super": 59188,
+   "link_pago": "",
+   "productos": [
+    [
+     "Jabón Dove barra 90 g",
+     6
+    ],
+    [
+     "Pasta dental Sensodyne Extra Fresh 90 g",
+     2
+    ],
+    [
+     "Cepillo dental Colgate pack 2",
+     2
+    ],
+    [
+     "Espuma de afeitar Nivea Men Sensitive 200 ml",
+     1
+    ],
+    [
+     "Pasta dental Colgate Total 150 g",
+     1
+    ],
+    [
+     "Desodorante Dove barra 45 g",
+     1
+    ],
+    [
+     "Desodorante Rexona aerosol 150 ml",
+     1
+    ],
+    [
+     "Jabón Protex barra",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "despensa-mes",
+   "nombre": "Despensa del mes",
+   "tamano": "grande",
+   "bajada": "La despensa del mes, de marcas conocidas.",
+   "precio": 94600,
+   "valor_super": 135147,
+   "link_pago": "",
+   "productos": [
+    [
+     "Caldo de gallina Maggi Chef 850 g",
+     3
+    ],
+    [
+     "Mostaza Heinz 1 kg",
+     2
+    ],
+    [
+     "Té Supremo en hojas 250 g",
+     4
+    ],
+    [
+     "Salsa BBQ Traverso 1 kg",
+     2
+    ],
+    [
+     "Mostaza JB 1 kg",
+     1
+    ],
+    [
+     "Salsa de tomate Malloa 200 g",
+     12
+    ],
+    [
+     "Mix maní pasas almendras Evercrisp 150 g",
+     4
+    ],
+    [
+     "Ketchup Kraft 850 g",
+     2
+    ],
+    [
+     "Miel Panales del Sur 500 g",
+     2
+    ],
+    [
+     "Mayonesa Hellmann's 800 g",
+     3
+    ],
+    [
+     "Milo 800 g",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "limpieza-mes",
+   "nombre": "Limpieza del mes",
+   "tamano": "grande",
+   "bajada": "Limpieza y papel para el mes, de marcas conocidas.",
+   "precio": 94790,
+   "valor_super": 135415,
+   "link_pago": "",
+   "productos": [
+    [
+     "Limpiador porcelanato Excell 900 cc",
+     5
+    ],
+    [
+     "Cloro gel Igenix 900 ml",
+     6
+    ],
+    [
+     "Limpiador desinfectante Igenix 900 ml",
+     3
+    ],
+    [
+     "Limpiador pisos Lysoform 875 ml",
+     5
+    ],
+    [
+     "Detergente Igenix higienizante 3 L",
+     4
+    ],
+    [
+     "KH7 limpiador baño gatillo 750 ml",
+     3
+    ],
+    [
+     "Desodorante ambiental Poett 360 cc",
+     3
+    ],
+    [
+     "Papel higiénico Elite Ultra doble hoja 4 x 50 m",
+     5
+    ],
+    [
+     "Toalla de papel Nova doble hoja 70 m",
+     3
+    ]
+   ]
+  },
+  {
+   "id": "cuidado-mes",
+   "nombre": "Cuidado personal del mes",
+   "tamano": "grande",
+   "bajada": "Cuidado personal para el mes, de marcas conocidas.",
+   "precio": 94780,
+   "valor_super": 135396,
+   "link_pago": "",
+   "productos": [
+    [
+     "Jabón Dove barra 90 g",
+     8
+    ],
+    [
+     "Pasta dental Sensodyne Extra Fresh 90 g",
+     4
+    ],
+    [
+     "Cepillo dental Colgate pack 2",
+     4
+    ],
+    [
+     "Espuma de afeitar Nivea Men Sensitive 200 ml",
+     3
+    ],
+    [
+     "Pasta dental Colgate Total 150 g",
+     3
+    ],
+    [
+     "Desodorante Dove barra 45 g",
+     3
+    ],
+    [
+     "Desodorante Rexona aerosol 150 ml",
+     3
+    ],
+    [
+     "Jabón Protex barra",
+     4
+    ]
+   ]
+  },
+  {
+   "id": "mix-grande",
+   "nombre": "Súper caja mix",
+   "tamano": "grande",
+   "bajada": "Lo mejor de las tres, en una sola compra grande.",
+   "precio": 181170,
+   "valor_super": 258817,
+   "link_pago": "",
+   "productos": [
+    [
+     "Caldo de gallina Maggi Chef 850 g",
+     3
+    ],
+    [
+     "Mostaza Heinz 1 kg",
+     2
+    ],
+    [
+     "Té Supremo en hojas 250 g",
+     3
+    ],
+    [
+     "Salsa BBQ Traverso 1 kg",
+     2
+    ],
+    [
+     "Mostaza JB 1 kg",
+     1
+    ],
+    [
+     "Salsa de tomate Malloa 200 g",
+     12
+    ],
+    [
+     "Mix maní pasas almendras Evercrisp 150 g",
+     3
+    ],
+    [
+     "Ketchup Kraft 850 g",
+     2
+    ],
+    [
+     "Limpiador porcelanato Excell 900 cc",
+     4
+    ],
+    [
+     "Cloro gel Igenix 900 ml",
+     5
+    ],
+    [
+     "Limpiador pisos Lysoform 875 ml",
+     4
+    ],
+    [
+     "Detergente Igenix higienizante 3 L",
+     4
+    ],
+    [
+     "KH7 limpiador baño gatillo 750 ml",
+     3
+    ],
+    [
+     "Papel higiénico Elite Ultra doble hoja 4 x 50 m",
+     5
+    ],
+    [
+     "Jabón Dove barra 90 g",
+     6
+    ],
+    [
+     "Pasta dental Sensodyne Extra Fresh 90 g",
+     3
+    ],
+    [
+     "Cepillo dental Colgate pack 2",
+     3
+    ],
+    [
+     "Espuma de afeitar Nivea Men Sensitive 200 ml",
+     3
+    ]
+   ]
+  }
+ ]
+}

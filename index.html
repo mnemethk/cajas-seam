@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cajas SEAM | Despensa y limpieza con 30% de ahorro</title>
+<meta name="description" content="Cajas de despensa y limpieza con al menos 30% de ahorro frente al supermercado. Despacho en Lo Barnechea, Vitacura y Las Condes.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="cajas.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="index.html"><img src="logo.png" alt="SEAM Horizon" width="440" height="173"></a>
+<nav><a href="index.html">Cajas</a><a href="seguimiento.html">Mi pedido</a></nav></div></header>
+<div class="draft" id="draft" hidden><div class="wrap"><b>Borrador.</b> <span id="draftnote"></span> Los pedidos de esta página son de prueba y no se guardan.</div></div>
+<main>
+<section class="hero"><div class="wrap">
+<h1>Tu despensa con 30% de ahorro</h1>
+<p>Cada semana revisamos precios en distribuidoras y mayoristas, y armamos cajas que te salen al menos 30% más baratas que comprar lo mismo en el supermercado. Pagas en línea y te la llevamos a la casa.</p>
+<ul class="pills"><li>30% de ahorro o más</li><li id="pdesp">Despacho en 3 días hábiles</li><li id="pgratis">Despacho gratis sobre $90.000</li></ul>
+<p style="font-size:15px;margin-top:14px">Cajas de la semana del <b id="semana">…</b>.</p>
+</div></section>
+
+<form id="pedido" novalidate>
+<section><div class="wrap">
+<h2>1. Elige tu caja</h2>
+<div class="grid" id="cajas" role="radiogroup" aria-label="Cajas disponibles"></div>
+</div></section>
+
+<section><div class="wrap">
+<h2>2. Tus datos y el despacho</h2>
+<div class="panel cols">
+<div>
+<div class="row2">
+<label>Nombre y apellido<input type="text" name="nombre" autocomplete="name" required></label>
+<label>Teléfono<input type="tel" name="telefono" autocomplete="tel" placeholder="+56 9 1234 5678" required></label>
+</div>
+<label>Correo<input type="email" name="email" autocomplete="email" required></label>
+<div class="row2">
+<label>Calle y número<input type="text" name="direccion" autocomplete="address-line1" required></label>
+<label>Depto, casa o condominio <span class="op">(opcional)</span><input type="text" name="depto" autocomplete="address-line2"></label>
+</div>
+<label>Comuna<select name="comuna" id="comuna" required><option value="">Elige tu comuna</option></select></label>
+<label>Indicaciones para el despacho <span class="op">(opcional)</span><textarea name="indicaciones" rows="2" placeholder="Portería, horario, a quién dejarlo"></textarea></label>
+<label class="hp" aria-hidden="true">No llenar<input type="text" name="web" tabindex="-1" autocomplete="off"></label>
+<label class="check"><input type="checkbox" name="consentimiento" required><span>Acepto que SEAM Horizon SpA use mis datos solo para preparar, cobrar y despachar este pedido, según el <a href="privacidad.html" target="_blank">aviso de privacidad</a>.</span></label>
+</div>
+<div>
+<div class="resumen" aria-live="polite">
+<h3 style="font-size:18px">Resumen</h3>
+<dl id="res"><dt>Caja</dt><dd>Elige una caja</dd></dl>
+</div>
+<div id="error" class="msg err" hidden></div>
+<p style="margin-top:16px"><button class="btn" type="submit" id="enviar" style="width:100%">Confirmar pedido</button></p>
+<p style="font-size:14px;color:var(--muted)">Al confirmar te damos tu número de pedido y el link para pagar con tarjeta. El despacho se agenda cuando recibimos el pago.</p>
+</div>
+</div>
+</div></section>
+</form>
+
+<section id="listo" hidden><div class="wrap"><div class="panel conf">
+<h2>¡Pedido recibido!</h2>
+<p>Tu número de pedido es</p>
+<div class="num" id="onum"></div>
+<p id="otxt"></p>
+<p style="margin-top:18px"><a class="btn" id="opagar" href="#" target="_blank" rel="noopener">Pagar con tarjeta</a></p>
+<p id="osinlink" class="msg err" hidden>El link de pago de esta caja todavía no está listo. Te escribimos al correo con el link.</p>
+<p style="font-size:14.5px;color:var(--muted)">Te enviamos este resumen a tu correo. Puedes ver el estado cuando quieras en <a id="oseg" href="seguimiento.html">Mi pedido</a>.</p>
+</div></div></section>
+
+<section class="faq"><div class="wrap" style="padding-bottom:30px">
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Cómo calculan el 30% de ahorro?</summary><p>Comparamos cada producto, en el mismo formato, contra el precio más bajo del día entre Jumbo y Líder, con sus ofertas. El precio de la caja es al menos 30% menor que la suma de esos precios.</p></details>
+<details><summary>¿Cuándo llega mi caja?</summary><p>Dentro de 3 días hábiles desde que recibimos el pago. En tu correo y en Mi pedido ves la fecha de despacho.</p></details>
+<details><summary>¿A qué comunas despachan?</summary><p id="fcom">Lo Barnechea, Vitacura y Las Condes.</p></details>
+<details><summary>¿Cuánto cuesta el despacho?</summary><p id="fdesp">$2.990, y es gratis en pedidos sobre $90.000.</p></details>
+<details><summary>¿Cómo pago?</summary><p>Con tarjeta de crédito o débito en el link de pago seguro de TUU. No guardamos datos de tu tarjeta.</p></details>
+<details><summary>¿Qué diferencia hay entre la chica y la del mes?</summary><p>La chica trae lo justo para probar o para un hogar chico, y la del mes cubre la compra grande de una familia. Las dos tienen el mismo 30% de ahorro.</p></details>
+<details><summary>¿Las cajas cambian?</summary><p>Sí, cada semana, según dónde estén las mejores diferencias de precio.</p></details>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap"><span>© 2026 SEAM Horizon SpA</span><span><a href="privacidad.html">Aviso de privacidad</a> · <a href="mailto:matias@seamhorizon.com">matias@seamhorizon.com</a></span></div></footer>
+<script src="cajas.js"></script>
+</body>
+</html>
