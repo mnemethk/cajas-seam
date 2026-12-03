@@ -76,7 +76,7 @@ body.scrolled .bar{border-color:var(--line);box-shadow:0 8px 24px -20px rgba(46,
 .duo .ahora figcaption b{color:var(--coral-d)}
 .duo .antes{transform:translateY(-28px) rotate(-2deg)}
 .duo .flecha{position:absolute;left:39%;top:12%;width:64px;height:64px;z-index:2;color:var(--coral)}
-.sello{position:absolute;top:-16px;right:-10px;z-index:3;width:92px;height:92px;border-radius:50%;background:var(--butter);color:var(--ink);display:grid;place-content:center;text-align:center;font-size:12px;line-height:1.1;transform:rotate(10deg);box-shadow:0 10px 20px -14px rgba(0,0,0,.5);animation:gira 8s ease-in-out infinite}
+.sello{position:absolute;top:-16px;right:-10px;z-index:3;width:92px;height:92px;border-radius:50%;background:var(--butter);color:var(--ink);display:grid;place-content:center;text-align:center;font-size:12px;line-height:1.1;transform:rotate(10deg);box-shadow:0 10px 20px -14px rgba(0,0,0,.5)}
 .sello b{display:block;font:800 26px/1 Fraunces,Georgia,serif;color:var(--coral-d)}
 @keyframes gira{50%{transform:rotate(-4deg)}}
 @media (max-width:860px){.duo .antes{transform:translateY(-14px) rotate(-2deg)}.sello{width:78px;height:78px;right:0}.sello b{font-size:22px}}
