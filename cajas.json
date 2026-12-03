@@ -1,7 +1,7 @@
 {
  "semana": "03-12-2026",
  "borrador": true,
- "nota_borrador": "Cajas armadas por Dátil el 03-12, todavía sin aprobar. Algunos precios son ofertas que duran hasta el 08-12.",
+ "nota_borrador": "Precios de la revisión del 03-12-2026.",
  "endpoint": "",
  "despacho": {
   "precio": 2990,
@@ -23,14 +23,13 @@
    "id": "despensa-chica",
    "nombre": "Despensa chica",
    "tamano": "chica",
-   "bajada": "Lo básico de la despensa, de marcas conocidas.",
-   "precio": 43200,
-   "valor_super": 61717,
+   "precio": 39350,
+   "valor_super": 56218,
    "link_pago": "",
    "productos": [
     [
      "Caldo de gallina Maggi Chef 850 g",
-     2
+     1
     ],
     [
      "Mostaza Heinz 1 kg",
@@ -57,23 +56,37 @@
      1
     ],
     [
-     "Miel Panales del Sur 500 g",
+     "Mayonesa Hellmann's 800 g",
+     2
+    ],
+    [
+     "Ají crema Traverso 1 kg",
      1
     ],
     [
-     "Mayonesa Hellmann's 800 g",
-     2
+     "Miel Panales del Sur 500 g",
+     1
     ]
    ],
-   "respaldo": []
+   "respaldo": [
+    "despensa-chica-1.jpg",
+    "despensa-chica-2.jpg",
+    "despensa-chica-3.jpg",
+    "despensa-chica-4.jpg",
+    "despensa-chica-5.jpg",
+    "despensa-chica-6.jpg",
+    "despensa-chica-7.jpg",
+    "despensa-chica-8.jpg",
+    "despensa-chica-9.jpg",
+    "despensa-chica-10.jpg"
+   ]
   },
   {
    "id": "limpieza-chica",
    "nombre": "Limpieza chica",
    "tamano": "chica",
-   "bajada": "Hogar, papel y desinfección, de marcas conocidas.",
-   "precio": 42020,
-   "valor_super": 60029,
+   "precio": 42360,
+   "valor_super": 60509,
    "link_pago": "",
    "productos": [
     [
@@ -109,15 +122,23 @@
      2
     ]
    ],
-   "respaldo": []
+   "respaldo": [
+    "limpieza-chica-1.jpg",
+    "limpieza-chica-2.jpg",
+    "limpieza-chica-3.jpg",
+    "limpieza-chica-4.jpg",
+    "limpieza-chica-5.jpg",
+    "limpieza-chica-6.jpg",
+    "limpieza-chica-7.jpg",
+    "limpieza-chica-8.jpg"
+   ]
   },
   {
    "id": "cuidado-chica",
    "nombre": "Cuidado personal chica",
    "tamano": "chica",
-   "bajada": "Jabón, pasta, desodorante y afeitado, de marcas conocidas.",
-   "precio": 41430,
-   "valor_super": 59188,
+   "precio": 41200,
+   "valor_super": 58857,
    "link_pago": "",
    "productos": [
     [
@@ -138,35 +159,38 @@
     ],
     [
      "Pasta dental Colgate Total 150 g",
-     1
-    ],
-    [
-     "Desodorante Dove barra 45 g",
-     1
+     2
     ],
     [
      "Desodorante Rexona aerosol 150 ml",
      1
     ],
     [
-     "Jabón Protex barra",
-     2
+     "Crema Nivea lata 60 ml",
+     1
     ]
    ],
-   "respaldo": []
+   "respaldo": [
+    "cuidado-chica-1.jpg",
+    "cuidado-chica-2.jpg",
+    "cuidado-chica-3.jpg",
+    "cuidado-chica-4.jpg",
+    "cuidado-chica-5.jpg",
+    "cuidado-chica-6.jpg",
+    "cuidado-chica-7.jpg"
+   ]
   },
   {
    "id": "despensa-mes",
    "nombre": "Despensa del mes",
    "tamano": "grande",
-   "bajada": "La despensa del mes, de marcas conocidas.",
-   "precio": 94600,
-   "valor_super": 135147,
+   "precio": 92920,
+   "valor_super": 132746,
    "link_pago": "",
    "productos": [
     [
      "Caldo de gallina Maggi Chef 850 g",
-     3
+     2
     ],
     [
      "Mostaza Heinz 1 kg",
@@ -207,17 +231,33 @@
     [
      "Milo 800 g",
      2
+    ],
+    [
+     "Ají crema Traverso 1 kg",
+     2
     ]
    ],
-   "respaldo": []
+   "respaldo": [
+    "despensa-mes-1.jpg",
+    "despensa-mes-2.jpg",
+    "despensa-mes-3.jpg",
+    "despensa-mes-4.jpg",
+    "despensa-mes-5.jpg",
+    "despensa-mes-6.jpg",
+    "despensa-mes-7.jpg",
+    "despensa-mes-8.jpg",
+    "despensa-mes-9.jpg",
+    "despensa-mes-10.jpg",
+    "despensa-mes-11.jpg",
+    "despensa-mes-12.jpg"
+   ]
   },
   {
    "id": "limpieza-mes",
    "nombre": "Limpieza del mes",
    "tamano": "grande",
-   "bajada": "Limpieza y papel para el mes, de marcas conocidas.",
-   "precio": 94790,
-   "valor_super": 135415,
+   "precio": 95630,
+   "valor_super": 136615,
    "link_pago": "",
    "productos": [
     [
@@ -257,64 +297,76 @@
      3
     ]
    ],
-   "respaldo": []
+   "respaldo": [
+    "limpieza-mes-1.jpg",
+    "limpieza-mes-2.jpg",
+    "limpieza-mes-3.jpg",
+    "limpieza-mes-4.jpg",
+    "limpieza-mes-5.jpg",
+    "limpieza-mes-6.jpg",
+    "limpieza-mes-7.jpg",
+    "limpieza-mes-8.jpg",
+    "limpieza-mes-9.jpg"
+   ]
   },
   {
    "id": "cuidado-mes",
    "nombre": "Cuidado personal del mes",
    "tamano": "grande",
-   "bajada": "Cuidado personal para el mes, de marcas conocidas.",
-   "precio": 94780,
-   "valor_super": 135396,
+   "precio": 105940,
+   "valor_super": 151340,
    "link_pago": "",
    "productos": [
     [
      "Jabón Dove barra 90 g",
-     8
+     10
     ],
     [
      "Pasta dental Sensodyne Extra Fresh 90 g",
-     4
+     6
     ],
     [
      "Cepillo dental Colgate pack 2",
-     4
+     5
     ],
     [
      "Espuma de afeitar Nivea Men Sensitive 200 ml",
-     3
+     4
     ],
     [
      "Pasta dental Colgate Total 150 g",
-     3
-    ],
-    [
-     "Desodorante Dove barra 45 g",
-     3
+     4
     ],
     [
      "Desodorante Rexona aerosol 150 ml",
-     3
+     2
     ],
     [
-     "Jabón Protex barra",
-     4
+     "Crema Nivea lata 60 ml",
+     2
     ]
    ],
-   "respaldo": []
+   "respaldo": [
+    "cuidado-mes-1.jpg",
+    "cuidado-mes-2.jpg",
+    "cuidado-mes-3.jpg",
+    "cuidado-mes-4.jpg",
+    "cuidado-mes-5.jpg",
+    "cuidado-mes-6.jpg",
+    "cuidado-mes-7.jpg"
+   ]
   },
   {
    "id": "mix-grande",
    "nombre": "Súper caja mix",
    "tamano": "grande",
-   "bajada": "Lo mejor de las tres, en una sola compra grande.",
-   "precio": 181170,
-   "valor_super": 258817,
+   "precio": 178910,
+   "valor_super": 255580,
    "link_pago": "",
    "productos": [
     [
      "Caldo de gallina Maggi Chef 850 g",
-     3
+     2
     ],
     [
      "Mostaza Heinz 1 kg",
@@ -329,8 +381,8 @@
      2
     ],
     [
-     "Mostaza JB 1 kg",
-     1
+     "Ají crema Traverso 1 kg",
+     2
     ],
     [
      "Salsa de tomate Malloa 200 g",
@@ -346,7 +398,7 @@
     ],
     [
      "Limpiador porcelanato Excell 900 cc",
-     4
+     5
     ],
     [
      "Cloro gel Igenix 900 ml",
@@ -369,10 +421,6 @@
      5
     ],
     [
-     "Jabón Dove barra 90 g",
-     6
-    ],
-    [
      "Pasta dental Sensodyne Extra Fresh 90 g",
      3
     ],
@@ -383,9 +431,214 @@
     [
      "Espuma de afeitar Nivea Men Sensitive 200 ml",
      3
+    ],
+    [
+     "Jabón Dove barra 90 g",
+     6
     ]
    ],
-   "respaldo": []
+   "respaldo": [
+    "mix-grande-1.jpg",
+    "mix-grande-2.jpg",
+    "mix-grande-3.jpg",
+    "mix-grande-4.jpg",
+    "mix-grande-5.jpg",
+    "mix-grande-6.jpg",
+    "mix-grande-7.jpg",
+    "mix-grande-8.jpg",
+    "mix-grande-9.jpg",
+    "mix-grande-10.jpg",
+    "mix-grande-11.jpg",
+    "mix-grande-12.jpg",
+    "mix-grande-13.jpg",
+    "mix-grande-14.jpg",
+    "mix-grande-15.jpg",
+    "mix-grande-16.jpg",
+    "mix-grande-17.jpg",
+    "mix-grande-18.jpg"
+   ]
+  },
+  {
+   "id": "super-mommy-box",
+   "nombre": "Súper Mommy Box",
+   "tamano": "familia",
+   "precio": 351490,
+   "valor_super": 502122,
+   "link_pago": "",
+   "productos": [
+    [
+     "Caldo de gallina Maggi Chef 850 g",
+     1
+    ],
+    [
+     "Mostaza Heinz 1 kg",
+     1
+    ],
+    [
+     "Té Supremo en hojas 250 g",
+     3
+    ],
+    [
+     "Salsa BBQ Traverso 1 kg",
+     1
+    ],
+    [
+     "Ají crema Traverso 1 kg",
+     1
+    ],
+    [
+     "Salsa de tomate Malloa 200 g",
+     15
+    ],
+    [
+     "Mix maní pasas almendras Evercrisp 150 g",
+     6
+    ],
+    [
+     "Ketchup Kraft 850 g",
+     2
+    ],
+    [
+     "Miel Panales del Sur 500 g",
+     1
+    ],
+    [
+     "Mayonesa Hellmann's 800 g",
+     3
+    ],
+    [
+     "Milo 800 g",
+     2
+    ],
+    [
+     "Mermelada Watts guinda o damasco 1 kg",
+     2
+    ],
+    [
+     "Arroz Miraflores G2 1 kg",
+     6
+    ],
+    [
+     "Limpiador porcelanato Excell 900 cc",
+     2
+    ],
+    [
+     "Cloro gel Igenix 900 ml",
+     4
+    ],
+    [
+     "Limpiador desinfectante Igenix 900 ml",
+     3
+    ],
+    [
+     "Limpiador pisos Lysoform 875 ml",
+     4
+    ],
+    [
+     "Detergente Igenix higienizante 3 L",
+     2
+    ],
+    [
+     "KH7 limpiador baño gatillo 750 ml",
+     2
+    ],
+    [
+     "Desodorante ambiental Poett 360 cc",
+     4
+    ],
+    [
+     "Papel higiénico Elite Ultra doble hoja 4 x 50 m",
+     8
+    ],
+    [
+     "Toalla de papel Nova doble hoja 70 m",
+     6
+    ],
+    [
+     "Lavalozas Quix concentrado 750 ml",
+     4
+    ],
+    [
+     "Detergente Omo Matic polvo 8,7 kg",
+     1
+    ],
+    [
+     "Jabón Dove barra 90 g",
+     12
+    ],
+    [
+     "Pasta dental Sensodyne Extra Fresh 90 g",
+     4
+    ],
+    [
+     "Cepillo dental Colgate pack 2",
+     3
+    ],
+    [
+     "Pasta dental Colgate Total 150 g",
+     4
+    ],
+    [
+     "Espuma de afeitar Nivea Men Sensitive 200 ml",
+     2
+    ],
+    [
+     "Desodorante Rexona aerosol 150 ml",
+     4
+    ],
+    [
+     "Desodorante Dove barra 45 g",
+     4
+    ],
+    [
+     "Shampoo Sedal 340 ml",
+     4
+    ],
+    [
+     "Crema Nivea lata 60 ml",
+     2
+    ],
+    [
+     "Pañales Babysec Super Premium XXG 14 un",
+     8
+    ]
+   ],
+   "respaldo": [
+    "super-mommy-box-1.jpg",
+    "super-mommy-box-2.jpg",
+    "super-mommy-box-3.jpg",
+    "super-mommy-box-4.jpg",
+    "super-mommy-box-5.jpg",
+    "super-mommy-box-6.jpg",
+    "super-mommy-box-7.jpg",
+    "super-mommy-box-8.jpg",
+    "super-mommy-box-9.jpg",
+    "super-mommy-box-10.jpg",
+    "super-mommy-box-11.jpg",
+    "super-mommy-box-12.jpg",
+    "super-mommy-box-13.jpg",
+    "super-mommy-box-14.jpg",
+    "super-mommy-box-15.jpg",
+    "super-mommy-box-16.jpg",
+    "super-mommy-box-17.jpg",
+    "super-mommy-box-18.jpg",
+    "super-mommy-box-19.jpg",
+    "super-mommy-box-20.jpg",
+    "super-mommy-box-21.jpg",
+    "super-mommy-box-22.jpg",
+    "super-mommy-box-23.jpg",
+    "super-mommy-box-24.jpg",
+    "super-mommy-box-25.jpg",
+    "super-mommy-box-26.jpg",
+    "super-mommy-box-27.jpg",
+    "super-mommy-box-28.jpg",
+    "super-mommy-box-29.jpg",
+    "super-mommy-box-30.jpg",
+    "super-mommy-box-31.jpg",
+    "super-mommy-box-32.jpg",
+    "super-mommy-box-33.jpg",
+    "super-mommy-box-34.jpg"
+   ]
   }
  ],
  "respaldos": "respaldos/2026-12-03/"

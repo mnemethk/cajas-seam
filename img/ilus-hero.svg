@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 560" role="img" aria-label="Mamá y sus dos hijos de uniforme reciben una caja Mommy Box en la puerta de su casa">
+<defs><style>.k{fill:#2E2420}.sk{fill:#F2C7A5}.ln{fill:none;stroke:#2E2420;stroke-width:3;stroke-linecap:round}</style></defs>
+<path d="M60 150c20-90 140-130 250-110s200 70 205 170-25 230-150 260-260 10-300-80S40 240 60 150z" fill="#FFEDE4"/>
+<rect x="228" y="62" width="168" height="408" rx="10" fill="#fff"/>
+<rect x="242" y="76" width="140" height="394" rx="6" fill="#5E8C6A"/>
+<rect x="258" y="96" width="108" height="150" rx="6" fill="#6E9C79"/><rect x="258" y="262" width="108" height="180" rx="6" fill="#6E9C79"/>
+<circle cx="360" cy="280" r="6" fill="#F2D27A"/>
+<rect x="190" y="466" width="250" height="16" rx="8" fill="#E9D9C8"/>
+<g><path d="M96 470h56l-8-58h-40z" fill="#EE6A4A"/><path d="M124 412c-30-20-40-60-20-80 10 25 18 40 20 80zm0 0c20-30 50-40 62-30-18 10-38 18-62 30zm0 0c-4-36 6-62 26-74 0 30-10 52-26 74z" fill="#3F7A57"/></g>
+<!-- mamá -->
+<path d="M262 196c-16 30-14 82 2 104h72c16-22 18-74 2-104z" fill="#6B4630"/>
+<rect x="288" y="200" width="24" height="26" rx="8" class="sk"/>
+<rect x="258" y="214" width="84" height="132" rx="34" fill="#EE6A4A"/>
+<path d="M284 214l16 22 16-22" fill="#fff"/>
+<rect x="266" y="330" width="30" height="118" rx="12" fill="#34405E"/><rect x="304" y="330" width="30" height="118" rx="12" fill="#34405E"/>
+<ellipse cx="278" cy="452" rx="20" ry="9" class="k"/><ellipse cx="322" cy="452" rx="20" ry="9" class="k"/>
+<circle cx="300" cy="168" r="36" class="sk"/>
+<path d="M262 170c-2-34 18-56 40-56 26 0 44 20 40 54-10-22-28-32-48-32-14 6-24 18-32 34z" fill="#6B4630"/>
+<circle cx="288" cy="170" r="3.6" class="k"/><circle cx="314" cy="170" r="3.6" class="k"/>
+<path d="M290 184q11 10 22 0" class="ln"/><circle cx="280" cy="182" r="6" fill="#F4A58C" opacity=".6"/><circle cx="322" cy="182" r="6" fill="#F4A58C" opacity=".6"/>
+<path d="M270 232c-12 30-14 52-6 62M330 232c12 30 14 52 6 62" stroke="#EE6A4A" stroke-width="22" stroke-linecap="round" fill="none"/>
+<g transform="rotate(-3 300 300)"><rect x="236" y="262" width="128" height="86" rx="6" fill="#D9A46A"/><path d="M236 262l-12-18h76l0 18zM364 262l12-18h-76v18z" fill="#E8BB86"/><rect x="292" y="262" width="16" height="86" fill="#EE6A4A"/>
+<rect x="250" y="300" width="58" height="22" rx="4" fill="#fff"/><text x="279" y="315.5" font-family="Georgia,serif" font-weight="700" font-size="11" text-anchor="middle" fill="#2E2420">mommy box</text></g>
+<circle cx="242" cy="300" r="10" class="sk"/><circle cx="358" cy="300" r="10" class="sk"/>
+<!-- niña de uniforme -->
+<rect x="146" y="404" width="14" height="52" rx="6" fill="#fff"/><rect x="168" y="404" width="14" height="52" rx="6" fill="#fff"/>
+<ellipse cx="152" cy="458" rx="14" ry="7" class="k"/><ellipse cx="176" cy="458" rx="14" ry="7" class="k"/>
+<path d="M134 330h60l10 84h-80z" fill="#25335A"/>
+<path d="M150 330l14 18 14-18z" fill="#fff"/><rect x="150" y="352" width="28" height="6" rx="3" fill="#B93B3B"/>
+<path d="M140 338c-12 20-14 40-8 54M188 338c12 20 14 40 8 54" stroke="#fff" stroke-width="15" stroke-linecap="round" fill="none"/>
+<circle cx="131" cy="394" r="8" class="sk"/><circle cx="197" cy="394" r="8" class="sk"/>
+<circle cx="164" cy="296" r="28" class="sk"/>
+<path d="M136 296c-2-26 12-40 28-40 18 0 32 14 28 40-8-16-20-22-30-22-10 4-20 10-26 22z" fill="#3B2A20"/>
+<circle cx="132" cy="300" r="10" fill="#3B2A20"/><circle cx="196" cy="300" r="10" fill="#3B2A20"/>
+<circle cx="155" cy="298" r="3" class="k"/><circle cx="173" cy="298" r="3" class="k"/><path d="M156 309q8 7 16 0" class="ln" stroke-width="2.6"/>
+<!-- niño de uniforme -->
+<rect x="404" y="388" width="20" height="64" rx="8" fill="#6B6F7A"/><rect x="428" y="388" width="20" height="64" rx="8" fill="#6B6F7A"/>
+<ellipse cx="412" cy="455" rx="15" ry="7" class="k"/><ellipse cx="440" cy="455" rx="15" ry="7" class="k"/>
+<rect x="396" y="318" width="60" height="80" rx="20" fill="#25335A"/>
+<path d="M414 318l12 30 12-30z" fill="#fff"/><path d="M423 324h6l3 24-6 8-6-8z" fill="#B93B3B"/>
+<path d="M402 330c-10 18-12 36-6 50" stroke="#25335A" stroke-width="16" stroke-linecap="round" fill="none"/><path d="M450 330c10-14 16-30 14-46" stroke="#25335A" stroke-width="16" stroke-linecap="round" fill="none"/>
+<circle cx="396" cy="384" r="8" class="sk"/><circle cx="464" cy="280" r="9" class="sk"/>
+<circle cx="426" cy="282" r="29" class="sk"/>
+<path d="M397 280c0-24 14-36 30-36 18 0 30 14 28 34-6-10-16-14-26-14-14 0-24 6-32 16z" fill="#5B3A29"/>
+<circle cx="417" cy="285" r="3" class="k"/><circle cx="436" cy="285" r="3" class="k"/><path d="M416 296q10 9 20 0" class="ln" stroke-width="2.6"/>
+<ellipse cx="300" cy="486" rx="200" ry="10" fill="#2E2420" opacity=".06"/>
+</svg>

@@ -52,13 +52,10 @@
       var R = ref(anual), cuotas = Math.floor(anual / AUTO);
       var frases = [R.col, R.net + " de internet", R.cel + " de celular para toda la familia", cuotas + " cuotas del auto"];
       set("#hpie", "Con 4 cajas del mes, todos los meses: " + clp(anual) + " al año.");
-      set("#vnota", "Ejemplos con 4 cajas del mes, todos los meses: " + clp(mensual) + " al mes, " + clp(anual) + " al año.");
-      set("#q1", "Con lo que me ahorro, pago " + R.col.replace(" de colegio", " del colegio") + " al año.");
-      set("#c1", "Mensualidad de colegio de referencia: $750.000.");
-      set("#q2", "Lo que nos ahorramos paga " + cuotas + " cuotas del auto al año.");
-      set("#c2", "Cuota de auto de referencia: " + clp(AUTO) + ".");
+      set("#vnota", "Ahorro calculado con 4 cajas del mes: " + clp(mensual) + " al mes, " + clp(anual) + " al año. Referencias: colegio $750.000, cuota del auto " + clp(AUTO) + ", piscinero $60.000, internet $30.000, agua $25.000 y gas $40.000.");
+      set("#q1", "Gracias a Mommy Box pago " + R.col.replace(" de colegio", " del colegio") + " al año.");
+      set("#q2", "Gracias a Mommy Box pago " + cuotas + " cuotas del auto al año.");
       var cuentas = CASA.reduce(function (t, x) { return t + x[1]; }, 0);
-      set("#c3", "Piscinero $60.000, internet $30.000, agua $25.000 y gas $40.000: " + clp(cuentas) + " al mes.");
       if (cuentas > mensual) { var v3 = $(".v3"); if (v3) v3.hidden = true; }
       var rot = $("#rot"), k = 0;
       rot.textContent = frases[0];
@@ -79,8 +76,8 @@
     $("#reloj").innerHTML = dom === 0 ? "Precios válidos <b>hasta hoy</b>" : "Precios de esta semana · quedan <b>" + (dom === 1 ? "1 día" : dom + " días") + "</b>";
     $("#reloj").hidden = false;
 
-    var grupoDe = function (c) { return /^mix/.test(c.id) ? "mix" : (c.tamano || "grande") === "chica" ? "chica" : "mes"; };
-    var GRUPOS = [["mix", "La más completa", "Despensa, limpieza y cuidado personal en una sola caja."], ["mes", "Para el mes", "Lo que una familia usa en un mes."], ["chica", "Para probar", "Más chicas, para conocernos."]];
+    var grupoDe = function (c) { return c.tamano === "familia" ? "familia" : /^mix/.test(c.id) ? "mix" : (c.tamano || "grande") === "chica" ? "chica" : "mes"; };
+    var GRUPOS = [["familia", "Para toda la familia", "La compra completa del mes en una sola caja."], ["mix", "La más completa", "Despensa, limpieza y cuidado personal en una sola caja."], ["mes", "Para el mes", "Lo que una familia usa en un mes."], ["chica", "Para probar", "Más chicas, para conocernos."]];
     $("#cajas").innerHTML = GRUPOS.map(function (g) {
       var cs = CFG.cajas.filter(function (c) { return grupoDe(c) === g[0]; });
       if (!cs.length) return "";
@@ -107,7 +104,7 @@
       var fs = (c.respaldo || []);
       $("#rtit").textContent = "Respaldo: " + c.nombre;
       $("#rbody").innerHTML = '<p>Mejor precio publicado entre Jumbo y Líder para cada producto, revisado el ' + esc(CFG.semana) + '. En el súper esta caja suma <b>' + clp(c.valor_super) + '</b>; con Mommy Box pagas <b>' + clp(c.precio) + '</b>.</p>' +
-        (fs.length ? '<div class="rgal">' + fs.map(function (f) { return '<a href="' + esc(CFG.respaldos + f) + '" target="_blank" rel="noopener"><img src="' + esc(CFG.respaldos + f) + '" alt="Captura de precio publicado" loading="lazy"></a>'; }).join("") + '</div>'
+        (fs.length ? '<div class="rgal">' + fs.map(function (f, i) { var p = c.productos[i]; return '<a href="' + esc(CFG.respaldos + f) + '" target="_blank" rel="noopener"><img src="' + esc(CFG.respaldos + f) + '" alt="Captura del precio publicado" loading="lazy"><span>' + (p ? esc(p[0]) : "") + '</span></a>'; }).join("") + '</div>'
           : '<p class="msg">Estamos subiendo las capturas de esta semana. Vuelve en unas horas.</p>');
       if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
     });
