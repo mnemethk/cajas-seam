@@ -14,117 +14,95 @@
 <body>
 <header class="bar"><div class="wrap">
 <a class="mark" href="index.html" aria-label="Mommy Box, inicio">mommy<span>box</span></a>
-<nav class="tabs" aria-label="Secciones"><a class="tab" href="index.html" aria-current="page"><i></i>Cajas</a><a class="tab seg" href="seguimiento.html"><i></i>Mi pedido</a></nav>
+<nav class="tabs" aria-label="Secciones"><a class="tab plain" href="seguimiento.html">Mi pedido</a><button class="tab carrobtn" type="button" id="abrircarro" aria-controls="carro">Carro <span id="ncarro">0</span></button></nav>
 </div></header>
-<div class="draft" id="draft" hidden><div class="wrap"><b>Borrador.</b> <span id="draftnote"></span> Los pedidos de esta página son de prueba y no se guardan.</div></div>
 
 <main id="contenido">
-<div class="ticker" aria-hidden="true"><div class="tk" id="ticker"><span>Ofertas de la semana</span><span>Despacho gratis desde $90.000</span><span>Marcas conocidas, precio mayorista</span><span>Te llega en 3 días hábiles</span></div></div>
-<section class="hero"><div class="wrap">
-<div class="herogrid"><div>
-<span class="kicker">Cajas a precio mayorista para tu domicilio</span>
-<h1>Ahórrate hasta <span class="grad" id="hmes">$120.000</span> al mes en la compra de la casa</h1>
-<p class="lede">Ahorra mínimo 30% vs el mejor precio de supermercado. Despensa, limpieza y cuidado personal, de marcas conocidas.</p>
-<p class="ctas"><a class="btn big" href="#cajas">Ver las ofertas</a><a class="lnk" href="#ahorro">¿Cuánto me ahorro?</a></p>
+<section class="hero"><div class="wrap herogrid">
+<div>
+<h1>Ahorra con <span class="grad">Mommy Box</span></h1>
+<p class="lede big">Hasta <b id="hmes">$120.000</b> al mes en la compra de la casa.</p>
+<p class="lede">Despensa, limpieza y cuidado. Marcas conocidas, 30% menos que el súper.</p>
+<p class="ctas"><a class="btn big" href="#ofertas">Ver las ofertas</a></p>
+<p class="chips"><span>-30% vs súper</span><span id="cgratis">Despacho gratis desde $90.000</span><span id="cdias">En 3 días hábiles</span></p>
 </div>
 <div class="foto"><img src="img/mama-carro.jpg" alt="Mamá comprando con su carro en el supermercado" width="584" height="730">
-<span class="sticker">Precio<br>mayorista<br><b>-30%</b></span>
-<aside class="boleta" id="boleta" hidden><b id="bnom"></b><small>Misma caja, mismos productos</small>
+<p class="dice">“Yo compro en Mommy Box para ahorrar en grande.”</p>
+<aside class="boleta" id="boleta" hidden><b id="bnom"></b>
 <div class="ln"><span>En el súper</span><s id="bsup"></s></div>
 <div class="ln"><span>En Mommy Box</span><strong id="bmb"></strong></div>
-<div class="tot"><span>Te ahorras</span><strong id="bah"></strong></div></aside></div></div>
-<ul class="facts">
-<li><b>30% mínimo</b><small>de ahorro vs Jumbo y Líder, con sus ofertas</small></li>
-<li><b id="pgratis">Despacho gratis</b><small id="pgratis2">desde $90.000</small></li>
-<li><b id="pdesp">3 días hábiles</b><small id="pcom">Lo Barnechea, Vitacura y Las Condes</small></li>
-</ul>
+<div class="tot"><span>Te ahorras</span><strong id="bah"></strong></div></aside></div>
 </div></section>
 
-<form id="pedido" novalidate>
-<section class="band" style="padding-top:clamp(20px,3vw,40px)"><div class="wrap">
-<div class="ofhead"><div><span class="eyebrow">Semana del <span id="semana">…</span></span>
-<h2>Las ofertas de esta semana</h2></div><p class="reloj" id="reloj" hidden></p></div>
+<section class="band" id="ofertas"><div class="wrap">
+<div class="ofhead"><h2>Ofertas de la semana</h2><p class="reloj" id="reloj" hidden></p></div>
 <div class="grid" id="cajas" role="radiogroup" aria-label="Cajas disponibles"></div>
 </div></section>
 
-<section class="band ahorroband" id="ahorro"><div class="wrap split2">
+<section class="band howband"><div class="wrap split2">
 <img src="img/familia-compra.jpg" alt="Familia haciendo la compra en el supermercado" width="736" height="730" loading="lazy">
-<div><span class="eyebrow">Haz la cuenta</span>
-<h2>Lo que te ahorras, a lo que importa</h2>
-<p class="lede">Con las tres cajas del mes, despensa, limpieza y cuidado personal, te ahorras <b id="ames">$121.788</b> al mes frente al súper.</p>
-<div class="cuenta"><div><small>Al mes</small><b id="ames2">$121.788</b></div><div><small>Al año</small><b id="aano">$1.461.456</b></div></div>
-<p class="lede">Eso es más de dos mensualidades de colegio al año. O las vacaciones de invierno.</p>
-<p class="nota">Ahorro calculado contra el precio más bajo del día entre Jumbo y Líder, ofertas incluidas, comprando las tres cajas del mes de esta semana.</p>
-</div></div></section>
-
-<section class="band howband"><div class="wrap">
-<h2>Así de simple</h2>
-<ol class="how">
-<li><b>Elige tu caja</b><p>Chica o del mes.</p></li>
-<li><b>Paga con tarjeta</b><p>Crédito o débito, con TUU.</p></li>
-<li><b>Compramos al por mayor</b><p>Donde esté el mejor precio de la semana.</p></li>
-<li><b>Te llega a la casa</b><p>En 3 días hábiles desde el pago.</p></li>
-</ol>
-</div></section>
-
-<section class="band"><div class="wrap">
-<h2>Datos de despacho</h2>
-<div class="cform" style="margin-top:28px">
 <div>
-<div class="row2">
-<label>Nombre y apellido<input type="text" id="f-nombre" name="nombre" autocomplete="name" required></label>
-<label>Teléfono<input type="tel" id="f-telefono" name="telefono" autocomplete="tel" placeholder="+56 9 1234 5678" required></label>
-</div>
-<label>Correo<input type="email" id="f-email" name="email" autocomplete="email" required></label>
-<div class="row2">
-<label>Calle y número<input type="text" id="f-direccion" name="direccion" autocomplete="address-line1" required></label>
-<label>Depto, casa o condominio <span class="op">(opcional)</span><input type="text" id="f-depto" name="depto" autocomplete="address-line2"></label>
-</div>
-<label>Comuna<select id="comuna" name="comuna" required><option value="">Elige tu comuna</option></select></label>
-<label>Indicaciones para el despacho <span class="op">(opcional)</span><textarea id="f-ind" name="indicaciones" rows="2" placeholder="Portería, horario, a quién dejarlo"></textarea></label>
-<label class="hp" aria-hidden="true">No llenar<input type="text" name="web" tabindex="-1" autocomplete="off"></label>
-<label class="check"><input type="checkbox" id="f-ok" name="consentimiento" required><span>Acepto que usen mis datos solo para preparar, cobrar y despachar este pedido, según el <a href="privacidad.html">aviso de privacidad</a>.</span></label>
-</div>
-<aside class="resumen" aria-live="polite">
-<span class="eyebrow">Tu pedido</span>
-<dl id="res"><dt>Caja</dt><dd>Elige una caja</dd></dl>
-<div id="error" class="msg err" hidden></div>
-<button class="btn wide" type="submit" id="enviar">Confirmar pedido</button>
-<p class="nota">Recibes tu número de pedido y el link de pago. Despachamos en 3 días hábiles desde el pago.</p>
-</aside>
+<h2>Así funciona</h2>
+<ol class="how">
+<li><b>Elige tu caja</b><p>Y pon tus datos en el carro.</p></li>
+<li><b>Paga con tarjeta</b><p>Crédito o débito.</p></li>
+<li><b>Recíbela en casa</b><p id="hdias">En 3 días hábiles.</p></li>
+</ol>
+<p class="cuenta">Con las 3 cajas del mes ahorras <b id="aano">$1.461.456</b> al año. <span>Es como ahorrarte 2 mensualidades del colegio.</span></p>
 </div>
 </div></section>
-</form>
 
 <section class="band" id="listo" hidden><div class="wrap conf">
 <span class="eyebrow">Pedido recibido</span>
 <div class="num" id="onum"></div>
 <p class="lede" id="otxt"></p>
-<p style="margin-top:22px"><a class="btn" id="opagar" href="#" target="_blank" rel="noopener">Pagar con tarjeta</a></p>
+<p style="margin-top:22px"><a class="btn big" id="opagar" href="#" target="_blank" rel="noopener">Pagar con tarjeta</a></p>
 <p id="osinlink" class="msg err" hidden>El link de pago de esta caja todavía no está listo. Te lo mandamos al correo.</p>
 <p style="color:var(--muted);font-size:15.5px">Te mandamos este resumen al correo. Puedes ver el estado cuando quieras en <a id="oseg" href="seguimiento.html">Mi pedido</a>.</p>
 </div></section>
 
 <section class="band faq"><div class="wrap">
-<h2>Preguntas frecuentes</h2>
-<details><summary>¿Cómo sé que ahorro 30%?</summary><p>Comparamos cada producto, mismo formato, con el precio más bajo del día entre Jumbo y Líder, ofertas incluidas. La caja cuesta mínimo 30% menos que esa suma.</p></details>
-<details><summary>¿Qué diferencia hay entre la chica y la del mes?</summary><p>La chica es para probar o para un hogar chico. La del mes es la compra grande de una familia. Las dos con mínimo 30% de ahorro.</p></details>
-<details><summary>¿Cuándo llega mi caja?</summary><p>En 3 días hábiles desde el pago. La fecha te llega al correo y la ves en Mi pedido.</p></details>
-<details><summary>¿A qué comunas despachan?</summary><p id="fcom">Lo Barnechea, Vitacura y Las Condes.</p></details>
-<details><summary>¿Cuánto cuesta el despacho?</summary><p id="fdesp">$2.990, y es gratis desde $90.000.</p></details>
+<h2>Preguntas</h2>
+<details><summary>¿Cómo sé que ahorro?</summary><p>Comparamos cada producto, mismo formato, con el precio más bajo del día entre Jumbo y Líder, ofertas incluidas. La caja cuesta mínimo 30% menos que esa suma.</p></details>
+<details><summary>¿Dónde despachan?</summary><p id="fdesp">Lo Barnechea, Vitacura y Las Condes. $2.990, gratis desde $90.000.</p></details>
 <details><summary>¿Cómo pago?</summary><p>Con tarjeta de crédito o débito, en el link de pago de TUU. No guardamos datos de tu tarjeta.</p></details>
 <details><summary>¿Las cajas cambian?</summary><p>Sí, cada semana, según dónde esté el mejor precio mayorista.</p></details>
-</div></section>
-
-<section class="band dark"><div class="wrap split">
-<div><h2>¿Dudas? Escríbenos</h2><p class="lede">Te respondemos el mismo día.</p></div>
-<div><a class="btn light" href="mailto:matias@seamhorizon.com?subject=Caja%20Justa">Escribir</a><p style="margin-top:12px;font-size:15px">matias@seamhorizon.com</p></div>
+<details><summary>¿Cómo calculan “meses de internet”?</summary><p>Usamos valores de referencia: internet hogar $19.990 al mes y plan de celular $8.990 al mes.</p></details>
 </div></section>
 </main>
 
+<div class="velo" id="velo" hidden></div>
+<aside class="drawer" id="carro" aria-label="Carro de compra" hidden>
+<form id="pedido" novalidate>
+<div class="dhead"><h2>Tu carro</h2><button type="button" class="cerrar" id="cerrarcarro" aria-label="Cerrar carro">×</button></div>
+<div class="dbody">
+<dl id="res"><dt>Caja</dt><dd>Elige una caja</dd></dl>
+<h3>Datos de despacho</h3>
+<label>Nombre y apellido<input type="text" id="f-nombre" name="nombre" autocomplete="name" required></label>
+<div class="row2">
+<label>Teléfono<input type="tel" id="f-telefono" name="telefono" autocomplete="tel" placeholder="+56 9 1234 5678" required></label>
+<label>Correo<input type="email" id="f-email" name="email" autocomplete="email" required></label>
+</div>
+<label>Calle y número<input type="text" id="f-direccion" name="direccion" autocomplete="address-line1" required></label>
+<div class="row2">
+<label>Depto o casa <span class="op">(opcional)</span><input type="text" id="f-depto" name="depto" autocomplete="address-line2"></label>
+<label>Comuna<select id="comuna" name="comuna" required><option value="">Elige</option></select></label>
+</div>
+<label>Indicaciones <span class="op">(opcional)</span><input type="text" id="f-ind" name="indicaciones" placeholder="Portería, horario, a quién dejarlo"></label>
+<label class="hp" aria-hidden="true">No llenar<input type="text" name="web" tabindex="-1" autocomplete="off"></label>
+<label class="check"><input type="checkbox" id="f-ok" name="consentimiento" required><span>Acepto que usen mis datos solo para este pedido, según el <a href="privacidad.html">aviso de privacidad</a>.</span></label>
+</div>
+<div class="dfoot">
+<div id="error" class="msg err" hidden></div>
+<button class="btn wide" type="submit" id="enviar">Confirmar y pagar</button>
+<p class="nota">Una caja por pedido. Te llega tu número de pedido y el link de pago.</p>
+</div>
+</form>
+</aside>
+
 <footer class="foot"><div class="wrap cols">
 <a class="mark" href="index.html" aria-label="Mommy Box, inicio">mommy<span>box</span></a>
-<nav aria-label="Pie de página"><a href="index.html">Cajas</a><a href="seguimiento.html">Mi pedido</a><a href="privacidad.html">Aviso de privacidad</a></nav>
+<nav aria-label="Pie de página"><a href="seguimiento.html">Mi pedido</a><a href="privacidad.html">Aviso de privacidad</a><a href="mailto:matias@seamhorizon.com?subject=Mommy%20Box">matias@seamhorizon.com</a></nav>
 </div><div class="wrap legal">© 2026 Mommy Box · Precios con IVA. Fotos: Unsplash.</div></footer>
 <script src="cajas.js"></script>
 </body>

@@ -35,50 +35,52 @@
   // ---------------- Tienda ----------------
   function tienda() {
     var D = CFG.despacho;
-    $("#semana").textContent = CFG.semana;
-    $("#pdesp").textContent = D.dias_habiles + " días hábiles";
-    $("#pgratis2").textContent = "desde " + clp(D.gratis_desde) + ". Bajo eso, " + clp(D.precio);
-    $("#pcom").textContent = "desde el pago. Despachamos a " + D.comunas.join(", ").replace(/, ([^,]*)$/, " y $1");
-    $("#fcom").textContent = D.comunas.join(", ").replace(/, ([^,]*)$/, " y $1") + ".";
-    $("#fdesp").textContent = clp(D.precio) + ", y es gratis desde " + clp(D.gratis_desde) + ".";
+    var set = function (id, t) { var e = $(id); if (e) e.textContent = t; };
+    var comunas = D.comunas.join(", ").replace(/, ([^,]*)$/, " y $1");
+    set("#cgratis", "Despacho gratis desde " + clp(D.gratis_desde));
+    set("#cdias", "En " + D.dias_habiles + " días hábiles");
+    set("#hdias", "En " + D.dias_habiles + " días hábiles.");
+    set("#fdesp", comunas + ". El despacho cuesta " + clp(D.precio) + " y es gratis desde " + clp(D.gratis_desde) + ".");
     D.comunas.forEach(function (c) { var o = document.createElement("option"); o.textContent = c; $("#comuna").appendChild(o); });
 
     var mb = CFG.cajas.filter(function (c) { return c.tamano === "chica"; })[0] || CFG.cajas[0];
     if (mb && $("#boleta")) {
-      $("#bnom").textContent = mb.nombre; $("#bsup").textContent = clp(mb.valor_super);
-      $("#bmb").textContent = clp(mb.precio); $("#bah").textContent = clp(mb.valor_super - mb.precio); $("#boleta").hidden = false;
+      set("#bnom", mb.nombre); set("#bsup", clp(mb.valor_super)); set("#bmb", clp(mb.precio)); set("#bah", clp(mb.valor_super - mb.precio));
+      $("#boleta").hidden = false;
     }
     var mes = CFG.cajas.filter(function (c) { return c.tamano === "grande" && !/^mix/.test(c.id); });
     var am = mes.reduce(function (t, c) { return t + c.valor_super - c.precio; }, 0);
-    if (am > 0) {
-      $("#ames").textContent = clp(am); $("#ames2").textContent = clp(am); $("#aano").textContent = clp(am * 12);
-      $("#hmes").textContent = clp(Math.floor(am / 10000) * 10000);
-    }
-    var top = CFG.cajas.slice().sort(function (a, b) { return (b.valor_super - b.precio) - (a.valor_super - a.precio); });
-    var tk = top.map(function (c) { return esc(c.nombre) + " a " + clp(c.precio) + " <s>" + clp(c.valor_super) + "</s>"; });
-    tk.push("Despacho gratis desde " + clp(D.gratis_desde), "Marcas conocidas, precio mayorista", "Te llega en " + D.dias_habiles + " días hábiles");
-    var tkh = tk.map(function (t) { return "<span>" + t + "</span>"; }).join("");
-    $("#ticker").innerHTML = tkh + tkh;
+    if (am > 0) { set("#aano", clp(am * 12)); set("#hmes", clp(Math.floor(am / 10000) * 10000)); }
     var hoy = new Date(), dom = 7 - hoy.getDay(); if (dom === 7) dom = 0;
-    $("#reloj").innerHTML = dom === 0 ? "<b>Último día</b> con estos precios" : "Estos precios duran <b>" + (dom === 1 ? "1 día más" : dom + " días más") + "</b>";
+    $("#reloj").innerHTML = dom === 0 ? "<b>Último día</b>" : "Quedan <b>" + (dom === 1 ? "1 día" : dom + " días") + "</b>";
     $("#reloj").hidden = false;
-    var GRUPOS = [["chica", "Cajas chicas", "Para probar o para 1 a 2 personas."], ["grande", "Cajas del mes", "La compra del mes para una familia."]];
+
+    var GRUPOS = [["chica", "Chicas"], ["grande", "Del mes"]];
     $("#cajas").innerHTML = GRUPOS.map(function (g) {
       var cs = CFG.cajas.filter(function (c) { return (c.tamano || "grande") === g[0]; });
       if (!cs.length) return "";
-      var min = Math.min.apply(null, cs.map(function (c) { return c.precio; }));
-      return '<div class="grupo"><h3>' + g[1] + '</h3><p>Desde ' + clp(min) + '. ' + g[2] + '</p></div>' + cs.map(function (c) {
-        var ah = Math.round((1 - c.precio / c.valor_super) * 100), k = tipo(c.id);
-        return '<label class="caja"><input type="radio" name="caja" value="' + esc(c.id) + '" required><span class="sel">Elegida</span><span class="pct">-' + ah + '%</span>' +
-          '<div class="top"><span class="ico" style="--c:' + k.c + '">' + k.svg + '</span><div><h3>' + esc(c.nombre) + '</h3><span class="ahorro">Ahorras ' + clp(c.valor_super - c.precio) + '</span></div></div>' +
-          '<p class="bj">' + esc(c.bajada) + '</p>' +
-          '<details><summary>Ver los ' + c.productos.length + ' productos</summary><ul>' + c.productos.map(function (p) { return "<li><span>" + p[1] + " ×</span>" + esc(p[0]) + "</li>"; }).join("") + '</ul></details>' +
-          '<div class="px"><b>' + clp(c.precio) + '</b><s>' + clp(c.valor_super) + ' en el súper</s></div></label>';
+      return '<div class="grupo"><h3>' + g[1] + '</h3></div>' + cs.map(function (c) {
+        var ah = Math.round((1 - c.precio / c.valor_super) * 100), aho = c.valor_super - c.precio;
+        return '<label class="caja"><input type="radio" name="caja" value="' + esc(c.id) + '">' +
+          '<div class="thumb" style="background-image:url(img/caja-' + foto(c.id) + '.jpg)"><span class="pct">-' + ah + '%</span><span class="np">' + c.productos.length + ' productos</span></div>' +
+          '<div class="cb"><h3>' + esc(c.nombre) + '</h3>' +
+          '<div class="montos"><div class="aho"><small>Ahorras</small><b>' + clp(aho) + '</b></div><div class="pre"><small>Pagas</small><b>' + clp(c.precio) + '</b><span class="sup">Súper <s>' + clp(c.valor_super) + '</s></span></div></div>' +
+          '<p class="equiv">' + equiv(aho) + '</p>' +
+          '<details><summary>Qué trae</summary><ul>' + c.productos.map(function (p) { return "<li><span>" + p[1] + " ×</span>" + esc(p[0]) + "</li>"; }).join("") + '</ul></details>' +
+          '<span class="add">Agregar al carro</span></div></label>';
       }).join("");
     }).join("");
 
+    var velo = $("#velo"), dr = $("#carro");
+    function abrir() { velo.hidden = false; dr.hidden = false; document.body.classList.add("con-carro"); setTimeout(function () { var n = $("#f-nombre"); if (n && !n.value) n.focus({ preventScroll: true }); }, 50); }
+    function cerrar() { velo.hidden = true; dr.hidden = true; document.body.classList.remove("con-carro"); }
+    $("#cajas").addEventListener("change", function () { resumen(); abrir(); });
+    $("#abrircarro").addEventListener("click", abrir);
+    $("#cerrarcarro").addEventListener("click", cerrar);
+    velo.addEventListener("click", cerrar);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !dr.hidden) cerrar(); });
+
     var f = $("#pedido");
-    f.addEventListener("change", resumen);
     resumen();
 
     f.addEventListener("submit", function (e) {
@@ -105,7 +107,7 @@
         listo(r, caja, datos);
       }).catch(function (x) {
         err.textContent = x.message + " Intenta de nuevo o escríbenos a matias@seamhorizon.com."; err.hidden = false;
-        b.disabled = false; b.textContent = "Confirmar pedido";
+        b.disabled = false; b.textContent = "Confirmar y pagar";
       });
     });
   }
@@ -118,6 +120,14 @@
     return { c: "#1C1C1A", svg: SV('<path d="M10 24l22-10 22 10v26L32 60 10 50z"/><path d="M10 24l22 10 22-10M32 34v26"/>') };
   }
 
+  function foto(id) { return /^despensa/.test(id) ? "despensa" : /^limpieza/.test(id) ? "limpieza" : /^cuidado/.test(id) ? "cuidado" : "mix"; }
+  // Equivalencias de referencia: internet hogar $19.990 al mes, plan de celular $8.990 al mes.
+  function equiv(a) {
+    var inet = Math.round(a / 19990), cel = Math.round(a / 8990);
+    if (inet >= 2) return "Es como ahorrarte <b>" + inet + " meses de internet</b>";
+    return "Es como ahorrarte <b>" + cel + (cel === 1 ? " mes" : " meses") + " de celular</b>";
+  }
+
   function cajaSel() {
     var r = document.querySelector('input[name="caja"]:checked');
     return r ? CFG.cajas.filter(function (c) { return c.id === r.value; })[0] : null;
@@ -125,14 +135,15 @@
 
   function resumen() {
     var c = cajaSel();
-    if (!c) { $("#res").innerHTML = "<dt>Caja</dt><dd>Elige una caja</dd>"; return; }
+    $("#ncarro").textContent = c ? "1" : "0";
+    if (!c) { $("#res").innerHTML = '<dt style="grid-column:1/-1">Tu carro está vacío. <a href="#ofertas" onclick="document.getElementById(\'cerrarcarro\').click()">Elige una caja</a>.</dt>'; return; }
     var d = despacho(c.precio), tot = c.precio + d;
     var est = habiles(new Date(), CFG.despacho.dias_habiles, CFG.despacho.feriados);
     $("#res").innerHTML = "<dt>" + esc(c.nombre) + "</dt><dd>" + clp(c.precio) + "</dd>" +
       "<dt>Despacho</dt><dd>" + (d ? clp(d) : "Gratis") + "</dd>" +
-      "<dt>Ahorro frente al súper</dt><dd>" + clp(c.valor_super - c.precio) + "</dd>" +
+      "<dt>Te ahorras</dt><dd class=\"verde\">" + clp(c.valor_super - c.precio) + "</dd>" +
       '<dt class="tot">Total a pagar</dt><dd class="tot">' + clp(tot) + "</dd>" +
-      '<dt style="grid-column:1/-1;font-size:14px;margin-top:6px">Si pagas hoy, despachamos a más tardar el ' + fecha(est) + ".</dt>";
+      '<dt class="cuando">Si pagas hoy, llega a más tardar el ' + fecha(est) + ".</dt>";
   }
 
   // Modo prueba (sin planilla conectada): el pedido queda solo en este navegador.
@@ -147,7 +158,8 @@
   }
 
   function listo(r, caja, datos) {
-    $("#pedido").hidden = true; $(".hero").hidden = true;
+    $("#carro").hidden = true; $("#velo").hidden = true; document.body.classList.remove("con-carro");
+    [".hero", "#ofertas", ".howband", ".faq"].forEach(function (q) { var e = $(q); if (e) e.hidden = true; });
     $("#listo").hidden = false; window.scrollTo(0, 0);
     $("#onum").textContent = r.orden;
     var fd = r.fecha_despacho ? new Date(r.fecha_despacho + "T12:00:00") : null;
