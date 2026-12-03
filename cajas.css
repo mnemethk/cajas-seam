@@ -349,5 +349,5 @@ body.con-carro{overflow:hidden}
 .mark{font:800 26px/1 Fraunces,Georgia,serif;letter-spacing:-.025em;color:var(--ink);gap:0}
 .foot .mark{color:#fff}
 .hero h1{min-height:4.4em;scroll-margin-top:90px}
-.hero.simple .escena img{aspect-ratio:4/3.4;object-fit:cover;width:100%;height:auto}
+.hero.simple .escena img{aspect-ratio:3/2;object-fit:cover;width:100%;height:auto}
 @media (max-width:860px){.hero h1{min-height:4.4em}}
