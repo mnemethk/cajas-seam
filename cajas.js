@@ -43,6 +43,7 @@
     set("#fdesp", comunas + ". El despacho cuesta " + clp(D.precio) + " y es gratis desde " + clp(D.gratis_desde) + ".");
     D.comunas.forEach(function (c) { var o = document.createElement("option"); o.textContent = c; $("#comuna").appendChild(o); });
 
+ set("#pfuente", (CFG.fuente_super || "Jumbo y Líder") === "Jumbo y Líder" ? "entre Jumbo y Líder" : "en " + CFG.fuente_super);
     set("#cdias", "en " + D.dias_habiles + " días hábiles a " + comunas);
     // Resultado anual: 4 cajas del mes, todos los meses, con el ahorro de la caja del mes que menos ahorra. Siempre hacia abajo.
     var mes = CFG.cajas.filter(function (c) { return c.tamano === "grande" && !/^mix/.test(c.id); });
@@ -67,9 +68,9 @@
     var ej = mes[0];
     if (ej && $("#boleta")) {
       $("#boleta").innerHTML = '<span class="bt">' + esc(ej.nombre) + '</span>' +
-        '<div class="ln"><span>Mejor precio publicado<br><small>entre Jumbo y Líder</small></span><s>' + clp(ej.valor_super) + '</s></div>' +
+        '<div class="ln"><span>Mejor precio publicado<br><small>' + esc(enSuper()) + '</small></span><s>' + clp(ej.valor_super) + '</s></div>' +
         '<div class="ln"><span>Mommy Box</span><strong>' + clp(ej.precio) + '</strong></div>' +
-        '<div class="tot"><span>Te ahorras</span><strong>' + clp(ej.valor_super - ej.precio) + ' (' + Math.round((1 - ej.precio / ej.valor_super) * 100) + '%)</strong></div>' +
+        '<div class="tot"><span>Te ahorras</span><strong>' + clp(ej.valor_super - ej.precio) + ' (' + Math.floor((1 - ej.precio / ej.valor_super) * 100) + '%)</strong></div>' +
         '<small class="fecha">Revisión del ' + esc(CFG.semana) + '</small>';
     }
     var hoy = new Date(), dom = 7 - hoy.getDay(); if (dom === 7) dom = 0;
@@ -77,19 +78,19 @@
     $("#reloj").hidden = false;
 
     var grupoDe = function (c) { return c.tamano === "familia" ? "familia" : /^mix/.test(c.id) ? "mix" : (c.tamano || "grande") === "chica" ? "chica" : "mes"; };
-    var GRUPOS = [["familia", "Para toda la familia", "La compra completa del mes en una sola caja."], ["mix", "La más completa", "Despensa, limpieza y cuidado personal en una sola caja."], ["mes", "Para el mes", "Lo que una familia usa en un mes."], ["chica", "Para probar", "Más chicas, para conocernos."]];
+    var GRUPOS = [["familia", "Para toda la familia", "Despensa, limpieza y cuidado personal para uno o dos meses."], ["mix", "La más completa", "Despensa, limpieza y cuidado personal en una sola caja."], ["mes", "Para el mes", "Lo que una familia usa en un mes."], ["chica", "Para la semana", "Lo justo para una semana, sin llenar la despensa."]];
     $("#cajas").innerHTML = GRUPOS.map(function (g) {
       var cs = CFG.cajas.filter(function (c) { return grupoDe(c) === g[0]; });
       if (!cs.length) return "";
       return '<div class="grupo"><h3>' + g[1] + '</h3><p>' + g[2] + '</p></div><div class="grid">' + cs.map(function (c) {
-        var ah = Math.round((1 - c.precio / c.valor_super) * 100), aho = c.valor_super - c.precio, d = despacho(c.precio);
+        var ah = Math.floor((1 - c.precio / c.valor_super) * 100), aho = c.valor_super - c.precio, d = despacho(c.precio);
         return '<label class="caja t-' + foto(c.id) + '"><input type="radio" name="caja" value="' + esc(c.id) + '">' +
           (c.fotos && c.fotos.length ? '<div class="thumb collage n' + Math.min(c.fotos.length, 6) + '">' + c.fotos.slice(0, 6).map(function (f) { return '<img src="' + esc(f) + '" alt="" loading="lazy">'; }).join("") + '<span class="pct">-' + ah + '%</span></div>'
             : '<div class="thumb"><img src="img/caja-' + foto(c.id) + '.jpg" alt="" loading="lazy"><span class="pct">-' + ah + '%</span></div>') +
           '<div class="cb"><h3>' + esc(c.nombre) + '</h3><p class="baj">' + c.productos.length + ' productos · ' + (d ? "despacho " + clp(d) : "despacho gratis") + '</p>' +
-          '<div class="precio"><b>' + clp(c.precio) + '</b><s>' + clp(c.valor_super) + '</s></div>' +
+          '<div class="precio"><b>' + clp(c.precio) + '</b><span class="vs">' + esc(enSuper()) + ' <s>' + clp(c.valor_super) + '</s></span></div>' +
           '<p class="ahorro">Ahorras ' + clp(aho) + '</p>' +
-          '<p class="anual">' + equivalencias(aho * 12) + '</p>' +
+          '<p class="anual">' + equivalencias(aho * 12 / (c.meses || 1), c.meses) + '</p>' +
           '<div class="mas"><details><summary>Qué trae</summary><ul>' + c.productos.map(function (p) { return "<li><span>" + p[1] + " ×</span>" + esc(p[0]) + "</li>"; }).join("") + '</ul></details>' +
           '<button type="button" class="vresp" data-id="' + esc(c.id) + '">Ver respaldo</button></div>' +
           '<span class="add">Agregar al carro</span></div></label>';
@@ -104,7 +105,7 @@
       var c = CFG.cajas.filter(function (x) { return x.id === b.dataset.id; })[0];
       var fs = (c.respaldo || []);
       $("#rtit").textContent = "Respaldo: " + c.nombre;
-      $("#rbody").innerHTML = '<p>Mejor precio publicado entre Jumbo y Líder para cada producto, revisado el ' + esc(CFG.semana) + '. En el súper esta caja suma <b>' + clp(c.valor_super) + '</b>; con Mommy Box pagas <b>' + clp(c.precio) + '</b>.</p>' +
+      $("#rbody").innerHTML = '<p>Mejor precio publicado ' + esc(enSuper()).replace(/^En /, "en ") + ' para cada producto, revisado el ' + esc(CFG.semana) + '. En el súper esta caja suma <b>' + clp(c.valor_super) + '</b>; con Mommy Box pagas <b>' + clp(c.precio) + '</b>.</p>' +
         (fs.length ? '<div class="rgal">' + fs.map(function (f, i) { var p = c.productos[i]; return '<a href="' + esc(CFG.respaldos + f) + '" target="_blank" rel="noopener"><img src="' + esc(CFG.respaldos + f) + '" alt="Captura del precio publicado" loading="lazy"><span>' + (p ? esc(p[0]) : "") + '</span></a>'; }).join("") + '</div>'
           : '<p class="msg">Estamos subiendo las capturas de esta semana. Vuelve en unas horas.</p>');
       if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
@@ -180,12 +181,14 @@
     return { col: col, colN: colN, net: tiempo(Math.floor(anual / NET)), cel: tiempo(Math.floor(anual / CEL)) };
   }
   // Una sola frase por caja: colegio si alcanza para media mensualidad; si no, meses de internet.
-  function equivalencias(anual) {
+  function equivalencias(anual, meses) {
     var R = ref(anual);
     var que = R.col ? R.col.replace(" de colegio", " del colegio") : Math.floor(anual / NET) + " meses de internet";
-    return "Comprándola todos los meses, te ahorras <b>" + que + "</b> al año.";
+    return (meses > 1 ? "Comprándola cada " + meses + " meses" : "Comprándola todos los meses") + ", te ahorras <b>" + que + "</b> al año.";
   }
 
+  // "En Jumbo" mientras todos los respaldos sean de Jumbo; "En Jumbo y Líder" cuando haya capturas de ambos.
+  function enSuper() { return "En " + (CFG.fuente_super || "Jumbo y Líder"); }
   function cajaSel() {
     var r = document.querySelector('input[name="caja"]:checked');
     return r ? CFG.cajas.filter(function (c) { return c.id === r.value; })[0] : null;
