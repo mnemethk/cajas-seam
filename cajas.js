@@ -55,8 +55,8 @@
       var frases = [R.col, cuotas + " cuotas del auto"]; if (cuentasMes <= mensual) frases.push("el agua, la luz, el gas y el internet de todo el año");
       set("#hpie", "Con 4 cajas del mes, todos los meses: " + clp(anual) + " al año.");
       set("#vnota", "Ahorro calculado con 4 cajas del mes: " + clp(mensual) + " al mes, " + clp(anual) + " al año. Referencias: colegio $750.000, cuota del auto " + clp(AUTO) + ", agua $30.000, luz $60.000, gas $40.000 e internet $30.000 al mes.");
-      set("#q1", "Gracias a Mommy Box pago " + R.col.replace(" de colegio", " del colegio") + " al año.");
-      set("#q2", "Gracias a Mommy Box pago " + cuotas + " cuotas del auto al año.");
+      set("#q1", "Gracias a Mommy Box me ahorro " + R.col.replace(" de colegio", " del colegio") + " al año.");
+      set("#q2", "Gracias a Mommy Box me ahorro " + cuotas + " cuotas del auto al año.");
       var cuentas = CASA.reduce(function (t, x) { return t + x[1]; }, 0);
       if (cuentas > mensual) { var v3 = $(".v3"); if (v3) v3.hidden = true; }
       var rot = $("#rot"), k = 0;
