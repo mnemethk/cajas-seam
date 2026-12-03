@@ -51,7 +51,7 @@
     var mensual = minMes * 4, anual = mensual * 12;
     if (mes.length) {
       var R = ref(anual), cuotas = Math.floor(anual / AUTO);
-      var frases = [R.col, R.net + " de internet", R.cel + " de celular para toda la familia", cuotas + " cuotas del auto"];
+      var frases = [R.col, cuotas + " cuotas del auto"];
       set("#hpie", "Con 4 cajas del mes, todos los meses: " + clp(anual) + " al año.");
       set("#vnota", "Ahorro calculado con 4 cajas del mes: " + clp(mensual) + " al mes, " + clp(anual) + " al año. Referencias: colegio $750.000, cuota del auto " + clp(AUTO) + ", piscinero $60.000, internet $30.000, agua $25.000 y gas $40.000.");
       set("#q1", "Gracias a Mommy Box pago " + R.col.replace(" de colegio", " del colegio") + " al año.");
@@ -94,7 +94,7 @@
               '<p class="unpago">' + clp(c.precio) + ' en un pago, para ' + c.meses + ' meses · ' + esc(enSuper()) + ' <s>' + clp(c.valor_super) + '</s></p>'
             : '<div class="precio"><b>' + clp(c.precio) + '</b><span class="vs">' + esc(enSuper()) + ' <s>' + clp(c.valor_super) + '</s></span></div>' +
               '<p class="ahorro">Ahorras ' + clp(aho) + '</p>') +
-          '<p class="anual">' + equivalencias(aho * 12 / (c.meses || 1), c.meses) + '</p>' +
+          '<p class="anual">' + (c.tamano === "chica" ? equivalencias(aho * 52, 0, true) : equivalencias(aho * 12 / (c.meses || 1), c.meses)) + '</p>' +
           '<div class="mas"><details><summary>Qué trae</summary><ul>' + c.productos.map(function (p) { return "<li><span>" + p[1] + " ×</span>" + esc(p[0]) + "</li>"; }).join("") + '</ul></details>' +
           '<button type="button" class="vresp" data-id="' + esc(c.id) + '">Ver respaldo</button></div>' +
           '<span class="add">Agregar al carro</span></div></label>';
@@ -185,10 +185,10 @@
     return { col: col, colN: colN, net: tiempo(Math.floor(anual / NET)), cel: tiempo(Math.floor(anual / CEL)) };
   }
   // Una sola frase por caja: colegio si alcanza para media mensualidad; si no, meses de internet.
-  function equivalencias(anual, meses) {
+  function equivalencias(anual, meses, semanal) {
     var R = ref(anual);
     var que = R.col ? R.col.replace(" de colegio", " del colegio") : Math.floor(anual / NET) + " meses de internet";
-    return (meses > 1 ? "Comprándola cada " + meses + " meses" : "Comprándola todos los meses") + ", te ahorras <b>" + que + "</b> al año.";
+    return (semanal ? "Comprándola todas las semanas" : meses > 1 ? "Comprándola cada " + meses + " meses" : "Comprándola todos los meses") + ", te ahorras <b>" + que + "</b> al año.";
   }
 
   // "En Jumbo" mientras todos los respaldos sean de Jumbo; "En Jumbo y Líder" cuando haya capturas de ambos.
