@@ -55,7 +55,7 @@
     if (mes.length) {
       var R = ref(anual), cuotas = Math.floor(anual / AUTO);
       var cuentasMes = CASA.reduce(function (t, x) { return t + x[1]; }, 0);
-      var frases = [R.col, cuotas + " cuotas del auto"]; if (cuentasMes <= mensual) frases.push("el agua, la luz, el gas y el internet de todo el año");
+      var frases = [R.col + " al año", cuotas + " cuotas del auto al año"]; if (cuentasMes <= mensual) frases.push("el agua, la luz, el gas y el internet del año");
       set("#hpie", "Con " + base + ": " + clp(anual) + " al año.");
       set("#vnota", "Ahorro calculado con " + base + ": " + clp(mensual) + " al mes, " + clp(anual) + " al año. Referencias: colegio $750.000, cuota del auto " + clp(AUTO) + ", agua $30.000, luz $60.000, gas $40.000 e internet $30.000 al mes.");
       set("#q1", "Gracias a Mommy Box me ahorro " + R.col.replace(" de colegio", " del colegio") + " al año.");
