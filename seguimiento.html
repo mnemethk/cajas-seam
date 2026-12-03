@@ -3,33 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mi pedido | Cajas SEAM</title>
+<title>Mi pedido | Caja Justa</title>
 <meta name="robots" content="noindex, nofollow">
-<link rel="icon" type="image/png" href="favicon.png">
 <link rel="stylesheet" href="cajas.css">
 </head>
 <body>
-<header class="top"><div class="wrap"><a href="index.html"><img src="logo.png" alt="SEAM Horizon" width="440" height="173"></a>
-<nav><a href="index.html">Cajas</a><a href="seguimiento.html">Mi pedido</a></nav></div></header>
+<header class="bar"><div class="wrap">
+<a class="mark" href="index.html"><b>Caja Justa</b><small>Despensa · Limpieza · Cuidado</small></a>
+<nav class="tabs" aria-label="Secciones"><a class="tab" href="index.html"><i></i>Cajas</a><a class="tab seg" href="seguimiento.html" aria-current="page"><i></i>Mi pedido</a></nav>
+</div><hr class="thread"></header>
+<div class="draft" id="draft" hidden><div class="wrap"><b>Borrador.</b> <span id="draftnote"></span> Los pedidos de esta página son de prueba y no se guardan.</div></div>
+
 <div class="draft" id="draft" hidden><div class="wrap"><b>Borrador.</b> <span id="draftnote"></span></div></div>
-<main><section class="hero"><div class="wrap" style="max-width:640px">
-<h1>Mi pedido</h1>
-<p>Escribe tu número de pedido y el correo con que compraste.</p>
+<main id="contenido">
+<section class="hero"><div class="wrap" style="max-width:760px">
+<h1 style="font-size:clamp(44px,7vw,80px)">Mi <span class="grad">pedido</span></h1>
+<p class="lede">Escribe tu número de pedido y el correo con que compraste.</p>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap" style="max-width:760px">
 <form id="seg" class="panel" novalidate>
-<label>Número de pedido<input type="text" name="orden" placeholder="SH-261203-001" required autocapitalize="characters"></label>
-<label>Correo<input type="email" name="email" autocomplete="email" required></label>
+<label>Número de pedido<input type="text" id="s-orden" name="orden" placeholder="SH-261203-001" required autocapitalize="characters"></label>
+<label>Correo<input type="email" id="s-email" name="email" autocomplete="email" required></label>
 <button class="btn" type="submit">Ver estado</button>
 <div id="error" class="msg err" hidden></div>
 </form>
-<div id="estado" class="panel" hidden aria-live="polite">
-<h2 id="enum" style="font-size:22px"></h2>
-<p id="etxt" style="font-weight:600"></p>
+<div id="estado" class="panel" style="margin-top:20px" hidden aria-live="polite">
+<span class="eyebrow" id="enum"></span>
+<h2 id="etxt" style="font-size:clamp(26px,3.4vw,36px)"></h2>
 <p id="efecha" style="color:var(--muted)"></p>
 <ol class="steps" id="esteps"></ol>
 <p><a class="btn" id="epagar" href="#" target="_blank" rel="noopener" hidden>Pagar con tarjeta</a></p>
 </div>
-</div></section></main>
-<footer class="foot"><div class="wrap"><span>© 2026 SEAM Horizon SpA</span><span><a href="privacidad.html">Aviso de privacidad</a> · <a href="mailto:matias@seamhorizon.com">matias@seamhorizon.com</a></span></div></footer>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap cols">
+<a class="mark" href="index.html"><b>Caja Justa</b></a>
+<nav aria-label="Pie de página"><a href="index.html">Cajas</a><a href="seguimiento.html">Mi pedido</a><a href="privacidad.html">Aviso de privacidad</a></nav>
+</div><div class="wrap legal">© 2026 Caja Justa · Precios con IVA.</div></footer>
 <script src="cajas.js"></script>
 </body>
 </html>

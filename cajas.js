@@ -36,10 +36,11 @@
   function tienda() {
     var D = CFG.despacho;
     $("#semana").textContent = CFG.semana;
-    $("#pdesp").textContent = "Despacho en " + D.dias_habiles + " días hábiles";
-    $("#pgratis").textContent = "Despacho gratis sobre " + clp(D.gratis_desde);
+    $("#pdesp").textContent = D.dias_habiles + " días hábiles";
+    $("#pgratis2").textContent = "desde " + clp(D.gratis_desde) + ". Bajo eso, " + clp(D.precio);
+    $("#pcom").textContent = "desde el pago, en " + D.comunas.join(", ").replace(/, ([^,]*)$/, " y $1");
     $("#fcom").textContent = D.comunas.join(", ").replace(/, ([^,]*)$/, " y $1") + ".";
-    $("#fdesp").textContent = clp(D.precio) + ", y es gratis en pedidos sobre " + clp(D.gratis_desde) + ".";
+    $("#fdesp").textContent = clp(D.precio) + ", y es gratis desde " + clp(D.gratis_desde) + ".";
     D.comunas.forEach(function (c) { var o = document.createElement("option"); o.textContent = c; $("#comuna").appendChild(o); });
 
     var GRUPOS = [["chica", "Cajas chicas", "Para probar o para un hogar chico."], ["grande", "Cajas del mes", "La compra grande del mes para una familia."]];
@@ -47,11 +48,12 @@
       var cs = CFG.cajas.filter(function (c) { return (c.tamano || "grande") === g[0]; });
       if (!cs.length) return "";
       return '<div class="grupo"><h3>' + g[1] + '</h3><p>' + g[2] + '</p></div>' + cs.map(function (c) {
-        var ah = Math.round((1 - c.precio / c.valor_super) * 100);
-        return '<label class="caja"><input type="radio" name="caja" value="' + esc(c.id) + '" required>' +
-          '<span class="ahorro">Ahorras ' + ah + '%</span><h3>' + esc(c.nombre) + '</h3><p class="bj">' + esc(c.bajada) + '</p>' +
-          '<ul>' + c.productos.map(function (p) { return "<li>" + (p[1] > 1 ? p[1] + " × " : "") + esc(p[0]) + "</li>"; }).join("") + '</ul>' +
-          '<div class="px"><b>' + clp(c.precio) + '</b><s>' + clp(c.valor_super) + ' en el súper</s></div><span class="sel">✓ Elegida</span></label>';
+        var ah = Math.round((1 - c.precio / c.valor_super) * 100), k = tipo(c.id);
+        return '<label class="caja"><input type="radio" name="caja" value="' + esc(c.id) + '" required><span class="sel">Elegida</span>' +
+          '<div class="top"><span class="ico" style="--c:' + k.c + '">' + k.svg + '</span><div><h3>' + esc(c.nombre) + '</h3><span class="ahorro">Ahorras ' + ah + '%</span></div></div>' +
+          '<p class="bj">' + esc(c.bajada) + '</p>' +
+          '<details><summary>Ver los ' + c.productos.length + ' productos</summary><ul>' + c.productos.map(function (p) { return "<li><span>" + p[1] + " ×</span>" + esc(p[0]) + "</li>"; }).join("") + '</ul></details>' +
+          '<div class="px"><b>' + clp(c.precio) + '</b><s>' + clp(c.valor_super) + ' en el súper</s></div></label>';
       }).join("");
     }).join("");
 
@@ -86,6 +88,14 @@
         b.disabled = false; b.textContent = "Confirmar pedido";
       });
     });
+  }
+
+  var SV = function (p) { return '<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>'; };
+  function tipo(id) {
+    if (/^despensa/.test(id)) return { c: "#574A8E", svg: SV('<path d="M18 22h28l-3 32H21z"/><path d="M24 22c0-6 3.5-10 8-10s8 4 8 10"/><path d="M22 34h20"/>') };
+    if (/^limpieza/.test(id)) return { c: "#2E8CA0", svg: SV('<path d="M24 26h16v28H24z"/><path d="M28 26v-8h8v8"/><path d="M36 14h10l-4 6"/><path d="M48 10l4-2M49 16h5"/>') };
+    if (/^cuidado/.test(id)) return { c: "#B9506A", svg: SV('<path d="M32 10c8 12 14 19 14 27a14 14 0 01-28 0c0-8 6-15 14-27z"/><path d="M26 40a7 7 0 006 6"/>') };
+    return { c: "#211e33", svg: SV('<path d="M10 24l22-10 22 10v26L32 60 10 50z"/><path d="M10 24l22 10 22-10M32 34v26"/>') };
   }
 
   function cajaSel() {
