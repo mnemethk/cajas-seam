@@ -84,11 +84,12 @@
       return '<div class="grupo"><h3>' + g[1] + '</h3><p>' + g[2] + '</p></div><div class="grid">' + cs.map(function (c) {
         var ah = Math.round((1 - c.precio / c.valor_super) * 100), aho = c.valor_super - c.precio, d = despacho(c.precio);
         return '<label class="caja t-' + foto(c.id) + '"><input type="radio" name="caja" value="' + esc(c.id) + '">' +
-          '<div class="thumb"><img src="img/caja-' + foto(c.id) + '.jpg" alt="" loading="lazy"><span class="pct">-' + ah + '%</span></div>' +
+          (c.fotos && c.fotos.length ? '<div class="thumb collage n' + Math.min(c.fotos.length, 6) + '">' + c.fotos.slice(0, 6).map(function (f) { return '<img src="' + esc(f) + '" alt="" loading="lazy">'; }).join("") + '<span class="pct">-' + ah + '%</span></div>'
+            : '<div class="thumb"><img src="img/caja-' + foto(c.id) + '.jpg" alt="" loading="lazy"><span class="pct">-' + ah + '%</span></div>') +
           '<div class="cb"><h3>' + esc(c.nombre) + '</h3><p class="baj">' + c.productos.length + ' productos · ' + (d ? "despacho " + clp(d) : "despacho gratis") + '</p>' +
           '<div class="precio"><b>' + clp(c.precio) + '</b><s>' + clp(c.valor_super) + '</s></div>' +
           '<p class="ahorro">Ahorras ' + clp(aho) + '</p>' +
-          '<p class="anual"><span>Todos los meses, al año:</span> ' + equivalencias(aho * 12) + '</p>' +
+          '<p class="anual">' + equivalencias(aho * 12) + '</p>' +
           '<div class="mas"><details><summary>Qué trae</summary><ul>' + c.productos.map(function (p) { return "<li><span>" + p[1] + " ×</span>" + esc(p[0]) + "</li>"; }).join("") + '</ul></details>' +
           '<button type="button" class="vresp" data-id="' + esc(c.id) + '">Ver respaldo</button></div>' +
           '<span class="add">Agregar al carro</span></div></label>';
@@ -178,12 +179,11 @@
     else { colN = ""; col = ""; }
     return { col: col, colN: colN, net: tiempo(Math.floor(anual / NET)), cel: tiempo(Math.floor(anual / CEL)) };
   }
+  // Una sola frase por caja: colegio si alcanza para media mensualidad; si no, meses de internet.
   function equivalencias(anual) {
-    var R = ref(anual), l = [];
-    if (R.col) l.push(R.col);
-    l.push(R.cel + " de celular familiar");
-    l.push(R.net + " de internet");
-    return l.map(function (x) { return "<b>" + x + "</b>"; }).join(" o ");
+    var R = ref(anual);
+    var que = R.col ? R.col.replace(" de colegio", " del colegio") : Math.floor(anual / NET) + " meses de internet";
+    return "Comprándola todos los meses, te ahorras <b>" + que + "</b> al año.";
   }
 
   function cajaSel() {
