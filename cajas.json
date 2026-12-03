@@ -64,7 +64,8 @@
      "Mayonesa Hellmann's 800 g",
      2
     ]
-   ]
+   ],
+   "respaldo": []
   },
   {
    "id": "limpieza-chica",
@@ -107,7 +108,8 @@
      "Toalla de papel Nova doble hoja 70 m",
      2
     ]
-   ]
+   ],
+   "respaldo": []
   },
   {
    "id": "cuidado-chica",
@@ -150,7 +152,8 @@
      "Jabón Protex barra",
      2
     ]
-   ]
+   ],
+   "respaldo": []
   },
   {
    "id": "despensa-mes",
@@ -205,7 +208,8 @@
      "Milo 800 g",
      2
     ]
-   ]
+   ],
+   "respaldo": []
   },
   {
    "id": "limpieza-mes",
@@ -252,7 +256,8 @@
      "Toalla de papel Nova doble hoja 70 m",
      3
     ]
-   ]
+   ],
+   "respaldo": []
   },
   {
    "id": "cuidado-mes",
@@ -295,7 +300,8 @@
      "Jabón Protex barra",
      4
     ]
-   ]
+   ],
+   "respaldo": []
   },
   {
    "id": "mix-grande",
@@ -378,7 +384,9 @@
      "Espuma de afeitar Nivea Men Sensitive 200 ml",
      3
     ]
-   ]
+   ],
+   "respaldo": []
   }
- ]
+ ],
+ "respaldos": "respaldos/2026-12-03/"
 }

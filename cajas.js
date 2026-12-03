@@ -43,33 +43,76 @@
     set("#fdesp", comunas + ". El despacho cuesta " + clp(D.precio) + " y es gratis desde " + clp(D.gratis_desde) + ".");
     D.comunas.forEach(function (c) { var o = document.createElement("option"); o.textContent = c; $("#comuna").appendChild(o); });
 
-    var mb = CFG.cajas.filter(function (c) { return c.tamano === "chica"; })[0] || CFG.cajas[0];
-    if (mb && $("#boleta")) {
-      set("#bnom", mb.nombre); set("#bsup", clp(mb.valor_super)); set("#bmb", clp(mb.precio)); set("#bah", clp(mb.valor_super - mb.precio));
-      $("#boleta").hidden = false;
-    }
+    set("#cdias", "en " + D.dias_habiles + " días hábiles a " + comunas);
+    // Resultado anual: 4 cajas del mes, todos los meses, con el ahorro de la caja del mes que menos ahorra. Siempre hacia abajo.
     var mes = CFG.cajas.filter(function (c) { return c.tamano === "grande" && !/^mix/.test(c.id); });
-    var am = mes.reduce(function (t, c) { return t + c.valor_super - c.precio; }, 0);
-    if (am > 0) { set("#aano", clp(am * 12)); set("#hmes", clp(Math.floor(am / 10000) * 10000)); }
+    var minMes = Math.min.apply(null, mes.map(function (c) { return c.valor_super - c.precio; }));
+    var mensual = minMes * 4, anual = mensual * 12;
+    if (mes.length) {
+      var R = ref(anual), cuotas = Math.floor(anual / AUTO);
+      var frases = [R.col, R.net + " de internet", R.cel + " de celular para toda la familia", cuotas + " cuotas del auto"];
+      set("#hpie", "Con 4 cajas del mes, todos los meses: " + clp(anual) + " al año.");
+      set("#vnota", "Ejemplos con 4 cajas del mes, todos los meses: " + clp(mensual) + " al mes, " + clp(anual) + " al año.");
+      set("#q1", "Con lo que me ahorro, pago " + R.col.replace(" de colegio", " del colegio") + " al año.");
+      set("#c1", "Mensualidad de colegio de referencia: $750.000.");
+      set("#q2", "Lo que nos ahorramos paga " + cuotas + " cuotas del auto al año.");
+      set("#c2", "Cuota de auto de referencia: " + clp(AUTO) + ".");
+      var cuentas = CASA.reduce(function (t, x) { return t + x[1]; }, 0);
+      set("#c3", "Piscinero $60.000, internet $30.000, agua $25.000 y gas $40.000: " + clp(cuentas) + " al mes.");
+      if (cuentas > mensual) { var v3 = $(".v3"); if (v3) v3.hidden = true; }
+      var rot = $("#rot"), k = 0;
+      rot.textContent = frases[0];
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(function () {
+        rot.classList.add("out");
+        setTimeout(function () { k = (k + 1) % frases.length; rot.textContent = frases[k]; rot.classList.remove("out"); }, 350);
+      }, 3200);
+    }
+    var ej = mes[0];
+    if (ej && $("#boleta")) {
+      $("#boleta").innerHTML = '<span class="bt">' + esc(ej.nombre) + '</span>' +
+        '<div class="ln"><span>Mejor precio publicado<br><small>entre Jumbo y Líder</small></span><s>' + clp(ej.valor_super) + '</s></div>' +
+        '<div class="ln"><span>Mommy Box</span><strong>' + clp(ej.precio) + '</strong></div>' +
+        '<div class="tot"><span>Te ahorras</span><strong>' + clp(ej.valor_super - ej.precio) + ' (' + Math.round((1 - ej.precio / ej.valor_super) * 100) + '%)</strong></div>' +
+        '<small class="fecha">Revisión del ' + esc(CFG.semana) + '</small>';
+    }
     var hoy = new Date(), dom = 7 - hoy.getDay(); if (dom === 7) dom = 0;
-    $("#reloj").innerHTML = dom === 0 ? "<b>Último día</b>" : "Quedan <b>" + (dom === 1 ? "1 día" : dom + " días") + "</b>";
+    $("#reloj").innerHTML = dom === 0 ? "Precios válidos <b>hasta hoy</b>" : "Precios de esta semana · quedan <b>" + (dom === 1 ? "1 día" : dom + " días") + "</b>";
     $("#reloj").hidden = false;
 
-    var GRUPOS = [["chica", "Chicas"], ["grande", "Del mes"]];
+    var grupoDe = function (c) { return /^mix/.test(c.id) ? "mix" : (c.tamano || "grande") === "chica" ? "chica" : "mes"; };
+    var GRUPOS = [["mix", "La más completa", "Despensa, limpieza y cuidado personal en una sola caja."], ["mes", "Para el mes", "Lo que una familia usa en un mes."], ["chica", "Para probar", "Más chicas, para conocernos."]];
     $("#cajas").innerHTML = GRUPOS.map(function (g) {
-      var cs = CFG.cajas.filter(function (c) { return (c.tamano || "grande") === g[0]; });
+      var cs = CFG.cajas.filter(function (c) { return grupoDe(c) === g[0]; });
       if (!cs.length) return "";
-      return '<div class="grupo"><h3>' + g[1] + '</h3></div>' + cs.map(function (c) {
-        var ah = Math.round((1 - c.precio / c.valor_super) * 100), aho = c.valor_super - c.precio;
-        return '<label class="caja"><input type="radio" name="caja" value="' + esc(c.id) + '">' +
-          '<div class="thumb" style="background-image:url(img/caja-' + foto(c.id) + '.jpg)"><span class="pct">-' + ah + '%</span><span class="np">' + c.productos.length + ' productos</span></div>' +
-          '<div class="cb"><h3>' + esc(c.nombre) + '</h3>' +
-          '<div class="montos"><div class="aho"><small>Ahorras</small><b>' + clp(aho) + '</b></div><div class="pre"><small>Pagas</small><b>' + clp(c.precio) + '</b><span class="sup">Súper <s>' + clp(c.valor_super) + '</s></span></div></div>' +
-          '<div class="anual"><p>Si la compras todos los meses, en un año te ahorras <b>' + clp(aho * 12) + '</b>. Alcanza para pagar cualquiera de estas:</p>' + equivalencias(aho * 12) + '</div>' +
-          '<details><summary>Qué trae</summary><ul>' + c.productos.map(function (p) { return "<li><span>" + p[1] + " ×</span>" + esc(p[0]) + "</li>"; }).join("") + '</ul></details>' +
+      return '<div class="grupo"><h3>' + g[1] + '</h3><p>' + g[2] + '</p></div><div class="grid">' + cs.map(function (c) {
+        var ah = Math.round((1 - c.precio / c.valor_super) * 100), aho = c.valor_super - c.precio, d = despacho(c.precio);
+        return '<label class="caja t-' + foto(c.id) + '"><input type="radio" name="caja" value="' + esc(c.id) + '">' +
+          '<div class="thumb"><img src="img/caja-' + foto(c.id) + '.jpg" alt="" loading="lazy"><span class="pct">-' + ah + '%</span></div>' +
+          '<div class="cb"><h3>' + esc(c.nombre) + '</h3><p class="baj">' + c.productos.length + ' productos · ' + (d ? "despacho " + clp(d) : "despacho gratis") + '</p>' +
+          '<div class="precio"><b>' + clp(c.precio) + '</b><s>' + clp(c.valor_super) + '</s></div>' +
+          '<p class="ahorro">Ahorras ' + clp(aho) + '</p>' +
+          '<p class="anual"><span>Todos los meses, al año:</span> ' + equivalencias(aho * 12) + '</p>' +
+          '<div class="mas"><details><summary>Qué trae</summary><ul>' + c.productos.map(function (p) { return "<li><span>" + p[1] + " ×</span>" + esc(p[0]) + "</li>"; }).join("") + '</ul></details>' +
+          '<button type="button" class="vresp" data-id="' + esc(c.id) + '">Ver respaldo</button></div>' +
           '<span class="add">Agregar al carro</span></div></label>';
-      }).join("");
+      }).join("") + '</div>';
     }).join("");
+
+    // Respaldo de precios
+    var dlg = $("#resp");
+    $("#cajas").addEventListener("click", function (e) {
+      var b = e.target.closest(".vresp"); if (!b) return;
+      e.preventDefault(); e.stopPropagation();
+      var c = CFG.cajas.filter(function (x) { return x.id === b.dataset.id; })[0];
+      var fs = (c.respaldo || []);
+      $("#rtit").textContent = "Respaldo: " + c.nombre;
+      $("#rbody").innerHTML = '<p>Mejor precio publicado entre Jumbo y Líder para cada producto, revisado el ' + esc(CFG.semana) + '. En el súper esta caja suma <b>' + clp(c.valor_super) + '</b>; con Mommy Box pagas <b>' + clp(c.precio) + '</b>.</p>' +
+        (fs.length ? '<div class="rgal">' + fs.map(function (f) { return '<a href="' + esc(CFG.respaldos + f) + '" target="_blank" rel="noopener"><img src="' + esc(CFG.respaldos + f) + '" alt="Captura de precio publicado" loading="lazy"></a>'; }).join("") + '</div>'
+          : '<p class="msg">Estamos subiendo las capturas de esta semana. Vuelve en unas horas.</p>');
+      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+    });
+    $("#rcerrar").addEventListener("click", function () { dlg.close ? dlg.close() : dlg.removeAttribute("open"); });
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
 
     var velo = $("#velo"), dr = $("#carro");
     function abrir() { velo.hidden = false; dr.hidden = false; document.body.classList.add("con-carro"); setTimeout(function () { var n = $("#f-nombre"); if (n && !n.value) n.focus({ preventScroll: true }); }, 50); }
@@ -121,24 +164,29 @@
   }
 
   function foto(id) { return /^despensa/.test(id) ? "despensa" : /^limpieza/.test(id) ? "limpieza" : /^cuidado/.test(id) ? "cuidado" : "mix"; }
-  // Referencia: mensualidad de colegio $450.000 (rango del sector: $400.000 a $800.000).
-  function colegio(anual) {
-    var m = Math.round(anual / 450000 * 2) / 2;
-    if (m < 1) return "ahórrate media mensualidad del colegio al año";
-    return "ahórrate " + (m === 1 ? "1 mensualidad" : String(m).replace(".", ",") + " mensualidades") + " del colegio al año";
-  }
-  // Referencias (mensuales, Santiago oriente): colegio $450.000, 4 planes de celular de $9.990, internet hogar $19.990.
-  // Siempre redondeamos hacia abajo para no prometer más de lo que se ahorra.
+  // Referencias de Matías (03-12): colegio privado $750.000 al mes, plan de celular $10.000 (familia de 4), internet $30.000.
+  // Todo se redondea hacia abajo para no prometer más de lo que se ahorra.
+  var COL = 750000, CEL = 4 * 10000, NET = 30000, AUTO = 350000;
+  var CASA = [["piscinero", 60000], ["internet", 30000], ["agua", 25000], ["gas", 40000]];
   function tiempo(meses) {
-    if (meses >= 12) { var a = Math.floor(meses / 12); return a === 1 ? "1 año" : a + " años"; }
+    if (meses >= 24) { var a = Math.floor(meses / 12); return a + " años"; }
+    if (meses === 12) return "1 año";
     return meses === 1 ? "1 mes" : meses + " meses";
   }
+  function ref(anual) {
+    var m = anual / COL, col, colN;
+    if (m >= 1 && m - Math.floor(m) >= 0.8) { colN = "Casi " + Math.ceil(m); col = "casi " + Math.ceil(m) + " mensualidades de colegio"; }
+    else if (m >= 1) { var f = Math.floor(m), mas = m - f >= 0.1 ? "más de " : ""; colN = (mas ? "Más de " : "") + f; col = mas + (f === 1 ? "1 mensualidad de colegio" : f + " mensualidades de colegio"); }
+    else if (m >= 0.5) { colN = "Media"; col = "media mensualidad de colegio"; }
+    else { colN = ""; col = ""; }
+    return { col: col, colN: colN, net: tiempo(Math.floor(anual / NET)), cel: tiempo(Math.floor(anual / CEL)) };
+  }
   function equivalencias(anual) {
-    var col = Math.floor(anual / 225000) / 2, cel = Math.floor(anual / 39960), net = Math.floor(anual / 19990), l = [];
-    if (col >= 0.5) l.push(col === 0.5 ? "Media mensualidad del colegio" : (col === 1 ? "1 mensualidad" : String(col).replace(".", ",") + " mensualidades") + " del colegio");
-    if (cel >= 1) l.push(tiempo(cel) + " de los celulares de toda la familia");
-    if (net >= 1) l.push(tiempo(net) + " de internet de la casa");
-    return '<ul class="eq">' + l.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>";
+    var R = ref(anual), l = [];
+    if (R.col) l.push(R.col);
+    l.push(R.cel + " de celular familiar");
+    l.push(R.net + " de internet");
+    return l.map(function (x) { return "<b>" + x + "</b>"; }).join(" o ");
   }
 
   function cajaSel() {
@@ -172,7 +220,7 @@
 
   function listo(r, caja, datos) {
     $("#carro").hidden = true; $("#velo").hidden = true; document.body.classList.remove("con-carro");
-    [".hero", "#ofertas", ".howband", ".faq", ".magia"].forEach(function (q) { var e = $(q); if (e) e.hidden = true; });
+    [".hero", "#ofertas", ".vuelta", ".prueba", ".como", ".magia"].forEach(function (q) { var e = $(q); if (e) e.hidden = true; });
     $("#listo").hidden = false; window.scrollTo(0, 0);
     $("#onum").textContent = r.orden;
     var fd = r.fecha_despacho ? new Date(r.fecha_despacho + "T12:00:00") : null;
