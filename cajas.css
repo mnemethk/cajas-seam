@@ -303,3 +303,5 @@ body.con-carro{overflow:hidden}
 .precio{flex-wrap:wrap}
 .precio .vs{font-size:14px;color:var(--muted)}
 .precio .vs s{font-size:16px}
+.ahorro.grande{font:800 clamp(22px,2.4vw,30px)/1.1 Fraunces,Georgia,serif;padding:8px 16px;margin:4px 0 12px;background:var(--sage);color:#fff}
+.unpago{font-size:14px;color:var(--muted);margin:6px 0 14px}

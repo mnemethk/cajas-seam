@@ -88,8 +88,11 @@
           (c.fotos && c.fotos.length ? '<div class="thumb collage n' + Math.min(c.fotos.length, 6) + '">' + c.fotos.slice(0, 6).map(function (f) { return '<img src="' + esc(f) + '" alt="" loading="lazy">'; }).join("") + '<span class="pct">-' + ah + '%</span></div>'
             : '<div class="thumb"><img src="img/caja-' + foto(c.id) + '.jpg" alt="" loading="lazy"><span class="pct">-' + ah + '%</span></div>') +
           '<div class="cb"><h3>' + esc(c.nombre) + '</h3><p class="baj">' + c.productos.length + ' productos · ' + (d ? "despacho " + clp(d) : "despacho gratis") + '</p>' +
-          '<div class="precio"><b>' + clp(c.precio) + '</b><span class="vs">' + esc(enSuper()) + ' <s>' + clp(c.valor_super) + '</s></span></div>' +
-          '<p class="ahorro">Ahorras ' + clp(aho) + '</p>' +
+          (c.meses > 1
+            ? '<p class="ahorro grande">Te ahorras ' + clp(aho) + '</p><div class="precio"><b>' + clp(Math.round(c.precio / c.meses)) + '</b><span class="vs">al mes</span></div>' +
+              '<p class="unpago">' + clp(c.precio) + ' en un pago, para ' + c.meses + ' meses · ' + esc(enSuper()) + ' <s>' + clp(c.valor_super) + '</s></p>'
+            : '<div class="precio"><b>' + clp(c.precio) + '</b><span class="vs">' + esc(enSuper()) + ' <s>' + clp(c.valor_super) + '</s></span></div>' +
+              '<p class="ahorro">Ahorras ' + clp(aho) + '</p>') +
           '<p class="anual">' + equivalencias(aho * 12 / (c.meses || 1), c.meses) + '</p>' +
           '<div class="mas"><details><summary>Qué trae</summary><ul>' + c.productos.map(function (p) { return "<li><span>" + p[1] + " ×</span>" + esc(p[0]) + "</li>"; }).join("") + '</ul></details>' +
           '<button type="button" class="vresp" data-id="' + esc(c.id) + '">Ver respaldo</button></div>' +

@@ -20,6 +20,197 @@
  },
  "cajas": [
   {
+   "id": "mommy-trimestral",
+   "nombre": "Mommy Box Trimestral",
+   "tamano": "familia",
+   "precio": 751790,
+   "valor_super": 1251808,
+   "link_pago": "",
+   "productos": [
+    [
+     "Caldo de gallina Maggi Chef 850 g",
+     3
+    ],
+    [
+     "Mostaza Heinz 1 kg",
+     3
+    ],
+    [
+     "Té Supremo en hojas 250 g",
+     7
+    ],
+    [
+     "Salsa BBQ Traverso 1 kg",
+     3
+    ],
+    [
+     "Ají crema Traverso 1 kg",
+     3
+    ],
+    [
+     "Salsa de tomate Malloa 200 g",
+     35
+    ],
+    [
+     "Mix maní pasas almendras Evercrisp 150 g",
+     14
+    ],
+    [
+     "Ketchup Kraft 850 g",
+     5
+    ],
+    [
+     "Miel Panales del Sur 500 g",
+     3
+    ],
+    [
+     "Mayonesa Hellmann's 800 g",
+     7
+    ],
+    [
+     "Milo 800 g",
+     5
+    ],
+    [
+     "Mermelada Watts guinda o damasco 1 kg",
+     5
+    ],
+    [
+     "Arroz Miraflores G2 1 kg",
+     14
+    ],
+    [
+     "Limpiador porcelanato Excell 900 cc",
+     5
+    ],
+    [
+     "Cloro gel Igenix 900 ml",
+     10
+    ],
+    [
+     "Limpiador desinfectante Igenix 900 ml",
+     7
+    ],
+    [
+     "Limpiador pisos Lysoform 875 ml",
+     10
+    ],
+    [
+     "Detergente Igenix higienizante 3 L",
+     5
+    ],
+    [
+     "KH7 limpiador baño gatillo 750 ml",
+     5
+    ],
+    [
+     "Desodorante ambiental Poett 360 cc",
+     10
+    ],
+    [
+     "Papel higiénico Elite Ultra doble hoja 4 x 50 m",
+     19
+    ],
+    [
+     "Toalla de papel Nova doble hoja 70 m",
+     14
+    ],
+    [
+     "Lavalozas Quix concentrado 750 ml",
+     10
+    ],
+    [
+     "Detergente Omo Matic polvo 8,7 kg",
+     3
+    ],
+    [
+     "Jabón Dove barra 90 g",
+     28
+    ],
+    [
+     "Pasta dental Sensodyne Extra Fresh 90 g",
+     10
+    ],
+    [
+     "Cepillo dental Colgate pack 2",
+     7
+    ],
+    [
+     "Pasta dental Colgate Total 150 g",
+     10
+    ],
+    [
+     "Espuma de afeitar Nivea Men Sensitive 200 ml",
+     5
+    ],
+    [
+     "Desodorante Rexona aerosol 150 ml",
+     10
+    ],
+    [
+     "Desodorante Dove barra 45 g",
+     10
+    ],
+    [
+     "Shampoo Sedal 340 ml",
+     10
+    ],
+    [
+     "Crema Nivea lata 60 ml",
+     5
+    ],
+    [
+     "Pañales Babysec Super Premium XXG 14 un",
+     19
+    ]
+   ],
+   "respaldo": [
+    "mommy-trimestral-1.jpg",
+    "mommy-trimestral-2.jpg",
+    "mommy-trimestral-3.jpg",
+    "mommy-trimestral-4.jpg",
+    "mommy-trimestral-5.jpg",
+    "mommy-trimestral-6.jpg",
+    "mommy-trimestral-7.jpg",
+    "mommy-trimestral-8.jpg",
+    "mommy-trimestral-9.jpg",
+    "mommy-trimestral-10.jpg",
+    "mommy-trimestral-11.jpg",
+    "mommy-trimestral-12.jpg",
+    "mommy-trimestral-13.jpg",
+    "mommy-trimestral-14.jpg",
+    "mommy-trimestral-15.jpg",
+    "mommy-trimestral-16.jpg",
+    "mommy-trimestral-17.jpg",
+    "mommy-trimestral-18.jpg",
+    "mommy-trimestral-19.jpg",
+    "mommy-trimestral-20.jpg",
+    "mommy-trimestral-21.jpg",
+    "mommy-trimestral-22.jpg",
+    "mommy-trimestral-23.jpg",
+    "mommy-trimestral-24.jpg",
+    "mommy-trimestral-25.jpg",
+    "mommy-trimestral-26.jpg",
+    "mommy-trimestral-27.jpg",
+    "mommy-trimestral-28.jpg",
+    "mommy-trimestral-29.jpg",
+    "mommy-trimestral-30.jpg",
+    "mommy-trimestral-31.jpg",
+    "mommy-trimestral-32.jpg",
+    "mommy-trimestral-33.jpg",
+    "mommy-trimestral-34.jpg"
+   ],
+   "fotos": [
+    "productos/hellmanns-mayo.jpg",
+    "productos/maggi-caldo.jpg",
+    "productos/omo.jpg",
+    "productos/elite-ultra.jpg",
+    "productos/dove-jabon-barra.jpg",
+    "productos/colgate-total.jpg"
+   ],
+   "meses": 3
+  },
+  {
    "id": "mega-mommy-box",
    "nombre": "Mega Mommy Box",
    "tamano": "familia",
@@ -199,6 +390,14 @@
     "mega-mommy-box-32.jpg",
     "mega-mommy-box-33.jpg",
     "mega-mommy-box-34.jpg"
+   ],
+   "fotos": [
+    "productos/heinz-mostaza.jpg",
+    "productos/hellmanns-mayo.jpg",
+    "productos/lysoform.jpg",
+    "productos/omo.jpg",
+    "productos/sensodyne-extra-fresh.jpg",
+    "productos/dove-jabon-barra.jpg"
    ],
    "meses": 2
   },
@@ -382,14 +581,22 @@
     "super-mommy-box-32.jpg",
     "super-mommy-box-33.jpg",
     "super-mommy-box-34.jpg"
+   ],
+   "fotos": [
+    "productos/maggi-caldo.jpg",
+    "productos/traverso-bbq.jpg",
+    "productos/igenix-3l.jpg",
+    "productos/elite-ultra.jpg",
+    "productos/colgate-total.jpg",
+    "productos/rexona.jpg"
    ]
   },
   {
    "id": "mix-grande",
    "nombre": "Súper caja mix",
    "tamano": "grande",
-   "precio": 178900,
-   "valor_super": 255580,
+   "precio": 183790,
+   "valor_super": 266510,
    "link_pago": "",
    "productos": [
     [
@@ -402,7 +609,7 @@
     ],
     [
      "Té Supremo en hojas 250 g",
-     3
+     4
     ],
     [
      "Salsa BBQ Traverso 1 kg",
@@ -426,7 +633,7 @@
     ],
     [
      "Limpiador porcelanato Excell 900 cc",
-     5
+     7
     ],
     [
      "Cloro gel Igenix 900 ml",
@@ -484,6 +691,14 @@
     "mix-grande-16.jpg",
     "mix-grande-17.jpg",
     "mix-grande-18.jpg"
+   ],
+   "fotos": [
+    "productos/heinz-mostaza.jpg",
+    "productos/traverso-aji.jpg",
+    "productos/lysoform.jpg",
+    "productos/igenix-3l.jpg",
+    "productos/sensodyne-extra-fresh.jpg",
+    "productos/colgate-cepillo.jpg"
    ]
   },
   {
@@ -556,19 +771,26 @@
     "despensa-mes-10.jpg",
     "despensa-mes-11.jpg",
     "despensa-mes-12.jpg"
+   ],
+   "fotos": [
+    "productos/hellmanns-mayo.jpg",
+    "productos/heinz-mostaza.jpg",
+    "productos/maggi-caldo.jpg",
+    "productos/traverso-bbq.jpg",
+    "productos/traverso-aji.jpg"
    ]
   },
   {
    "id": "limpieza-mes",
    "nombre": "Limpieza del mes",
    "tamano": "grande",
-   "precio": 95630,
-   "valor_super": 136615,
+   "precio": 96590,
+   "valor_super": 140045,
    "link_pago": "",
    "productos": [
     [
      "Limpiador porcelanato Excell 900 cc",
-     5
+     6
     ],
     [
      "Cloro gel Igenix 900 ml",
@@ -613,6 +835,14 @@
     "limpieza-mes-7.jpg",
     "limpieza-mes-8.jpg",
     "limpieza-mes-9.jpg"
+   ],
+   "fotos": [
+    "productos/lysoform.jpg",
+    "productos/igenix-3l.jpg",
+    "productos/kh7-bano.jpg",
+    "productos/poett.jpg",
+    "productos/elite-ultra.jpg",
+    "productos/excell-porcelanato.jpg"
    ]
   },
   {
@@ -660,6 +890,14 @@
     "cuidado-mes-5.jpg",
     "cuidado-mes-6.jpg",
     "cuidado-mes-7.jpg"
+   ],
+   "fotos": [
+    "productos/dove-jabon-barra.jpg",
+    "productos/sensodyne-extra-fresh.jpg",
+    "productos/colgate-total.jpg",
+    "productos/nivea-espuma.jpg",
+    "productos/rexona.jpg",
+    "productos/crema-nivea.jpg"
    ]
   },
   {
@@ -722,6 +960,12 @@
     "despensa-chica-8.jpg",
     "despensa-chica-9.jpg",
     "despensa-chica-10.jpg"
+   ],
+   "fotos": [
+    "productos/hellmanns-mayo.jpg",
+    "productos/heinz-mostaza.jpg",
+    "productos/maggi-caldo.jpg",
+    "productos/traverso-aji.jpg"
    ]
   },
   {
@@ -774,14 +1018,21 @@
     "limpieza-chica-6.jpg",
     "limpieza-chica-7.jpg",
     "limpieza-chica-8.jpg"
+   ],
+   "fotos": [
+    "productos/lysoform.jpg",
+    "productos/igenix-clorogel.jpg",
+    "productos/igenix-3l.jpg",
+    "productos/kh7-bano.jpg",
+    "productos/poett.jpg"
    ]
   },
   {
    "id": "cuidado-chica",
    "nombre": "Cuidado personal chica",
    "tamano": "chica",
-   "precio": 41190,
-   "valor_super": 58857,
+   "precio": 42590,
+   "valor_super": 61847,
    "link_pago": "",
    "productos": [
     [
@@ -794,7 +1045,7 @@
     ],
     [
      "Cepillo dental Colgate pack 2",
-     2
+     3
     ],
     [
      "Espuma de afeitar Nivea Men Sensitive 200 ml",
@@ -821,6 +1072,13 @@
     "cuidado-chica-5.jpg",
     "cuidado-chica-6.jpg",
     "cuidado-chica-7.jpg"
+   ],
+   "fotos": [
+    "productos/dove-jabon-barra.jpg",
+    "productos/sensodyne-extra-fresh.jpg",
+    "productos/colgate-cepillo.jpg",
+    "productos/nivea-espuma.jpg",
+    "productos/crema-nivea.jpg"
    ]
   }
  ],
