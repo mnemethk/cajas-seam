@@ -90,6 +90,7 @@
           '<div class="cb"><h3>' + esc(c.nombre) + '</h3><p class="baj">' + c.productos.length + ' productos · ' + (d ? "despacho " + clp(d) : "despacho gratis") + '</p>' +
           (c.meses > 1
             ? '<p class="ahorro grande">Te ahorras ' + clp(aho) + '</p><div class="precio"><b>' + clp(Math.round(c.precio / c.meses)) + '</b><span class="vs">al mes</span></div>' +
+              (CFG.cuotas_sin_interes > 1 ? '<p class="cuotas">' + CFG.cuotas_sin_interes + ' cuotas sin interés de ' + clp(Math.round(c.precio / CFG.cuotas_sin_interes)) + '</p>' : '') +
               '<p class="unpago">' + clp(c.precio) + ' en un pago, para ' + c.meses + ' meses · ' + esc(enSuper()) + ' <s>' + clp(c.valor_super) + '</s></p>'
             : '<div class="precio"><b>' + clp(c.precio) + '</b><span class="vs">' + esc(enSuper()) + ' <s>' + clp(c.valor_super) + '</s></span></div>' +
               '<p class="ahorro">Ahorras ' + clp(aho) + '</p>') +
