@@ -371,3 +371,5 @@ body.con-carro{overflow:hidden}
 .mark .o:after{content:"";position:absolute;left:12%;right:12%;top:52%;height:.075em;background:#E0533A;transform:rotate(-24deg);border-radius:9px}
 .foot .mark{color:#fff}
 @media (max-width:600px){.mark{font-size:24px}}
+.carta .faq{border-top:1px solid rgba(46,36,32,.14);margin:26px 0 18px;padding-top:22px}
+.carta .faq h3{font:800 22px/1.2 Fraunces,Georgia,serif;margin:0 0 8px}
