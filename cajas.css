@@ -309,3 +309,5 @@ body.con-carro{overflow:hidden}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
 .chips span{font-size:14px;font-weight:500;background:var(--cream);border:1px solid var(--line);padding:6px 12px;border-radius:999px}
 .chips span::before{content:"✓ ";color:var(--sage);font-weight:700}
+.escena.foto1 img{border-radius:var(--r);aspect-ratio:4/5;object-fit:cover;max-height:560px;width:auto;margin-left:auto;box-shadow:0 30px 50px -30px rgba(46,36,32,.5)}
+.voz{grid-template-columns:minmax(0,1fr);grid-template-areas:"q" "c"}
