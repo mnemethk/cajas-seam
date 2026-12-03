@@ -351,3 +351,23 @@ body.con-carro{overflow:hidden}
 .hero h1{min-height:4.4em;scroll-margin-top:90px}
 .hero.simple .escena img{aspect-ratio:3/2;object-fit:cover;width:100%;height:auto}
 @media (max-width:860px){.hero h1{min-height:4.4em}}
+
+/* v12: por qué nace */
+.nace{padding:clamp(48px,7vw,88px) 0;background:var(--cream,#FCF8F3)}
+.nacewrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:start}
+.nace h2{font:800 clamp(30px,3.6vw,46px)/1.05 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:0}
+.carta p{font-size:clamp(18px,1.9vw,21px);line-height:1.55;margin:0 0 16px;max-width:36em}
+.carta .dato{display:flex;gap:18px;align-items:center;background:#fff;border-radius:18px;padding:18px 22px;margin:22px 0}
+.carta .dato b{font:800 clamp(40px,5vw,58px)/1 Fraunces,Georgia,serif;color:var(--coral-d,#D5543A);flex:none}
+.carta .dato span{font-size:16px;line-height:1.45}
+.carta .firma{font:600 18px Fraunces,Georgia,serif;font-style:italic;margin-top:8px}
+.carta .fuente{font-size:13px;color:var(--muted)}
+.carta .fuente a{color:inherit}
+@media (max-width:860px){.nacewrap{grid-template-columns:minmax(0,1fr)}.carta .dato{flex-direction:column;align-items:flex-start}}
+
+/* v13: logo A, la o tachada */
+.mark{font:600 28px/1 Fraunces,Georgia,serif;letter-spacing:-.035em;color:#1F3D2E}
+.mark .o{position:relative;display:inline-block}
+.mark .o:after{content:"";position:absolute;left:12%;right:12%;top:52%;height:.075em;background:#E0533A;transform:rotate(-24deg);border-radius:9px}
+.foot .mark{color:#fff}
+@media (max-width:600px){.mark{font-size:24px}}
