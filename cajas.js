@@ -51,9 +51,10 @@
     var mensual = minMes * 4, anual = mensual * 12;
     if (mes.length) {
       var R = ref(anual), cuotas = Math.floor(anual / AUTO);
-      var frases = [R.col, cuotas + " cuotas del auto"];
+      var cuentasMes = CASA.reduce(function (t, x) { return t + x[1]; }, 0);
+      var frases = [R.col, cuotas + " cuotas del auto"]; if (cuentasMes <= mensual) frases.push("el agua, la luz, el gas y el internet de todo el año");
       set("#hpie", "Con 4 cajas del mes, todos los meses: " + clp(anual) + " al año.");
-      set("#vnota", "Ahorro calculado con 4 cajas del mes: " + clp(mensual) + " al mes, " + clp(anual) + " al año. Referencias: colegio $750.000, cuota del auto " + clp(AUTO) + ", piscinero $60.000, internet $30.000, agua $25.000 y gas $40.000.");
+      set("#vnota", "Ahorro calculado con 4 cajas del mes: " + clp(mensual) + " al mes, " + clp(anual) + " al año. Referencias: colegio $750.000, cuota del auto " + clp(AUTO) + ", agua $30.000, luz $60.000, gas $40.000 e internet $30.000 al mes.");
       set("#q1", "Gracias a Mommy Box pago " + R.col.replace(" de colegio", " del colegio") + " al año.");
       set("#q2", "Gracias a Mommy Box pago " + cuotas + " cuotas del auto al año.");
       var cuentas = CASA.reduce(function (t, x) { return t + x[1]; }, 0);
@@ -170,7 +171,7 @@
   // Referencias de Matías (03-12): colegio privado $750.000 al mes, plan de celular $10.000 (familia de 4), internet $30.000.
   // Todo se redondea hacia abajo para no prometer más de lo que se ahorra.
   var COL = 750000, CEL = 4 * 10000, NET = 30000, AUTO = 350000;
-  var CASA = [["piscinero", 60000], ["internet", 30000], ["agua", 25000], ["gas", 40000]];
+  var CASA = [["agua", 30000], ["luz", 60000], ["gas", 40000], ["internet", 30000]];
   function tiempo(meses) {
     if (meses >= 24) { var a = Math.floor(meses / 12); return a + " años"; }
     if (meses === 12) return "1 año";
