@@ -3,24 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Caja Justa | Cajas a precio mayorista a domicilio</title>
+<title>Mommy Box | Cajas a precio mayorista a domicilio</title>
 <meta name="description" content="Cajas de despensa, limpieza y cuidado personal a precio mayorista. Ahorra mínimo 30% vs el mejor precio de supermercado. Despacho en Lo Barnechea, Vitacura y Las Condes.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#ffffff">
-<link rel="preload" href="fonts/raleway-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#FAF4EA">
+<link rel="preload" href="fonts/Fraunces-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Inter-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="cajas.css">
 </head>
 <body>
 <header class="bar"><div class="wrap">
-<a class="mark" href="index.html"><b>Caja Justa</b><small>Despensa · Limpieza · Cuidado</small></a>
+<a class="mark" href="index.html" aria-label="Mommy Box, inicio">mommy<span>box</span></a>
 <nav class="tabs" aria-label="Secciones"><a class="tab" href="index.html" aria-current="page"><i></i>Cajas</a><a class="tab seg" href="seguimiento.html"><i></i>Mi pedido</a></nav>
-</div><hr class="thread"></header>
+</div></header>
 <div class="draft" id="draft" hidden><div class="wrap"><b>Borrador.</b> <span id="draftnote"></span> Los pedidos de esta página son de prueba y no se guardan.</div></div>
 
 <main id="contenido">
+<div class="ticker" aria-hidden="true"><div class="tk" id="ticker"><span>Ofertas de la semana</span><span>Despacho gratis desde $90.000</span><span>Marcas conocidas, precio mayorista</span><span>Te llega en 3 días hábiles</span></div></div>
 <section class="hero"><div class="wrap">
-<h1>Cajas a precio mayorista <span class="grad">para tu domicilio</span></h1>
+<div class="herogrid"><div>
+<span class="kicker">Cajas a precio mayorista para tu domicilio</span>
+<h1>Ahórrate hasta <span class="grad" id="hmes">$120.000</span> al mes en la compra de la casa</h1>
 <p class="lede">Ahorra mínimo 30% vs el mejor precio de supermercado. Despensa, limpieza y cuidado personal, de marcas conocidas.</p>
+<p class="ctas"><a class="btn big" href="#cajas">Ver las ofertas</a><a class="lnk" href="#ahorro">¿Cuánto me ahorro?</a></p>
+</div>
+<div class="foto"><img src="img/mama-carro.jpg" alt="Mamá comprando con su carro en el supermercado" width="584" height="730">
+<span class="sticker">Precio<br>mayorista<br><b>-30%</b></span>
+<aside class="boleta" id="boleta" hidden><b id="bnom"></b><small>Misma caja, mismos productos</small>
+<div class="ln"><span>En el súper</span><s id="bsup"></s></div>
+<div class="ln"><span>En Mommy Box</span><strong id="bmb"></strong></div>
+<div class="tot"><span>Te ahorras</span><strong id="bah"></strong></div></aside></div></div>
 <ul class="facts">
 <li><b>30% mínimo</b><small>de ahorro vs Jumbo y Líder, con sus ofertas</small></li>
 <li><b id="pgratis">Despacho gratis</b><small id="pgratis2">desde $90.000</small></li>
@@ -30,10 +42,20 @@
 
 <form id="pedido" novalidate>
 <section class="band" style="padding-top:clamp(20px,3vw,40px)"><div class="wrap">
-<span class="eyebrow">Semana del <span id="semana">…</span></span>
-<h2>Elige tu caja</h2>
+<div class="ofhead"><div><span class="eyebrow">Semana del <span id="semana">…</span></span>
+<h2>Las ofertas de esta semana</h2></div><p class="reloj" id="reloj" hidden></p></div>
 <div class="grid" id="cajas" role="radiogroup" aria-label="Cajas disponibles"></div>
 </div></section>
+
+<section class="band ahorroband" id="ahorro"><div class="wrap split2">
+<img src="img/familia-compra.jpg" alt="Familia haciendo la compra en el supermercado" width="736" height="730" loading="lazy">
+<div><span class="eyebrow">Haz la cuenta</span>
+<h2>Lo que te ahorras, a lo que importa</h2>
+<p class="lede">Con las tres cajas del mes, despensa, limpieza y cuidado personal, te ahorras <b id="ames">$121.788</b> al mes frente al súper.</p>
+<div class="cuenta"><div><small>Al mes</small><b id="ames2">$121.788</b></div><div><small>Al año</small><b id="aano">$1.461.456</b></div></div>
+<p class="lede">Eso es más de dos mensualidades de colegio al año. O las vacaciones de invierno.</p>
+<p class="nota">Ahorro calculado contra el precio más bajo del día entre Jumbo y Líder, ofertas incluidas, comprando las tres cajas del mes de esta semana.</p>
+</div></div></section>
 
 <section class="band howband"><div class="wrap">
 <h2>Así de simple</h2>
@@ -101,9 +123,9 @@
 </main>
 
 <footer class="foot"><div class="wrap cols">
-<a class="mark" href="index.html"><b>Caja Justa</b></a>
+<a class="mark" href="index.html" aria-label="Mommy Box, inicio">mommy<span>box</span></a>
 <nav aria-label="Pie de página"><a href="index.html">Cajas</a><a href="seguimiento.html">Mi pedido</a><a href="privacidad.html">Aviso de privacidad</a></nav>
-</div><div class="wrap legal">© 2026 Caja Justa · Precios con IVA.</div></footer>
+</div><div class="wrap legal">© 2026 Mommy Box · Precios con IVA. Fotos: Unsplash.</div></footer>
 <script src="cajas.js"></script>
 </body>
 </html>
