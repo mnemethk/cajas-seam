@@ -65,7 +65,7 @@
           '<div class="thumb" style="background-image:url(img/caja-' + foto(c.id) + '.jpg)"><span class="pct">-' + ah + '%</span><span class="np">' + c.productos.length + ' productos</span></div>' +
           '<div class="cb"><h3>' + esc(c.nombre) + '</h3>' +
           '<div class="montos"><div class="aho"><small>Ahorras</small><b>' + clp(aho) + '</b></div><div class="pre"><small>Pagas</small><b>' + clp(c.precio) + '</b><span class="sup">Súper <s>' + clp(c.valor_super) + '</s></span></div></div>' +
-          '<p class="anual">Si la compras todos los meses: <b>' + colegio(aho * 12) + '</b></p>' +
+          '<div class="anual"><p>Si la compras todos los meses, en un año te ahorras <b>' + clp(aho * 12) + '</b>. Alcanza para pagar cualquiera de estas:</p>' + equivalencias(aho * 12) + '</div>' +
           '<details><summary>Qué trae</summary><ul>' + c.productos.map(function (p) { return "<li><span>" + p[1] + " ×</span>" + esc(p[0]) + "</li>"; }).join("") + '</ul></details>' +
           '<span class="add">Agregar al carro</span></div></label>';
       }).join("");
@@ -127,11 +127,18 @@
     if (m < 1) return "ahórrate media mensualidad del colegio al año";
     return "ahórrate " + (m === 1 ? "1 mensualidad" : String(m).replace(".", ",") + " mensualidades") + " del colegio al año";
   }
-  // Referencia anterior: internet hogar $19.990 al mes, plan de celular $8.990 al mes.
-  function equiv(a) {
-    var inet = Math.round(a / 19990), cel = Math.round(a / 8990);
-    if (inet >= 2) return "Es como ahorrarte <b>" + inet + " meses de internet</b>";
-    return "Es como ahorrarte <b>" + cel + (cel === 1 ? " mes" : " meses") + " de celular</b>";
+  // Referencias (mensuales, Santiago oriente): colegio $450.000, 4 planes de celular de $9.990, internet hogar $19.990.
+  // Siempre redondeamos hacia abajo para no prometer más de lo que se ahorra.
+  function tiempo(meses) {
+    if (meses >= 12) { var a = Math.floor(meses / 12); return a === 1 ? "1 año" : a + " años"; }
+    return meses === 1 ? "1 mes" : meses + " meses";
+  }
+  function equivalencias(anual) {
+    var col = Math.floor(anual / 225000) / 2, cel = Math.floor(anual / 39960), net = Math.floor(anual / 19990), l = [];
+    if (col >= 0.5) l.push(col === 0.5 ? "Media mensualidad del colegio" : (col === 1 ? "1 mensualidad" : String(col).replace(".", ",") + " mensualidades") + " del colegio");
+    if (cel >= 1) l.push(tiempo(cel) + " de los celulares de toda la familia");
+    if (net >= 1) l.push(tiempo(net) + " de internet de la casa");
+    return '<ul class="eq">' + l.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>";
   }
 
   function cajaSel() {
@@ -165,7 +172,7 @@
 
   function listo(r, caja, datos) {
     $("#carro").hidden = true; $("#velo").hidden = true; document.body.classList.remove("con-carro");
-    [".hero", "#ofertas", ".howband", ".faq"].forEach(function (q) { var e = $(q); if (e) e.hidden = true; });
+    [".hero", "#ofertas", ".howband", ".faq", ".magia"].forEach(function (q) { var e = $(q); if (e) e.hidden = true; });
     $("#listo").hidden = false; window.scrollTo(0, 0);
     $("#onum").textContent = r.orden;
     var fd = r.fecha_despacho ? new Date(r.fecha_despacho + "T12:00:00") : null;
