@@ -65,7 +65,7 @@
           '<div class="thumb" style="background-image:url(img/caja-' + foto(c.id) + '.jpg)"><span class="pct">-' + ah + '%</span><span class="np">' + c.productos.length + ' productos</span></div>' +
           '<div class="cb"><h3>' + esc(c.nombre) + '</h3>' +
           '<div class="montos"><div class="aho"><small>Ahorras</small><b>' + clp(aho) + '</b></div><div class="pre"><small>Pagas</small><b>' + clp(c.precio) + '</b><span class="sup">Súper <s>' + clp(c.valor_super) + '</s></span></div></div>' +
-          '<p class="equiv">' + equiv(aho) + '</p>' +
+          '<p class="anual">Si la compras todos los meses: <b>' + colegio(aho * 12) + '</b></p>' +
           '<details><summary>Qué trae</summary><ul>' + c.productos.map(function (p) { return "<li><span>" + p[1] + " ×</span>" + esc(p[0]) + "</li>"; }).join("") + '</ul></details>' +
           '<span class="add">Agregar al carro</span></div></label>';
       }).join("");
@@ -121,7 +121,13 @@
   }
 
   function foto(id) { return /^despensa/.test(id) ? "despensa" : /^limpieza/.test(id) ? "limpieza" : /^cuidado/.test(id) ? "cuidado" : "mix"; }
-  // Equivalencias de referencia: internet hogar $19.990 al mes, plan de celular $8.990 al mes.
+  // Referencia: mensualidad de colegio $450.000 (rango del sector: $400.000 a $800.000).
+  function colegio(anual) {
+    var m = Math.round(anual / 450000 * 2) / 2;
+    if (m < 1) return "ahórrate media mensualidad del colegio al año";
+    return "ahórrate " + (m === 1 ? "1 mensualidad" : String(m).replace(".", ",") + " mensualidades") + " del colegio al año";
+  }
+  // Referencia anterior: internet hogar $19.990 al mes, plan de celular $8.990 al mes.
   function equiv(a) {
     var inet = Math.round(a / 19990), cel = Math.round(a / 8990);
     if (inet >= 2) return "Es como ahorrarte <b>" + inet + " meses de internet</b>";
